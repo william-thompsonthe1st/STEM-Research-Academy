@@ -583,3 +583,7 @@ Test every direction with the wheels clear of the floor first. Disconnect motor 
 ---
 
 Built as a research platform for distributed robotic reconnaissance and first-responder situational awareness.
+
+## Project policies
+
+[MIT License](LICENSE) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Terms of Use](TERMS_OF_USE.md) · [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md)
