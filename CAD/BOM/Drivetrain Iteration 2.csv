@@ -1,0 +1,22 @@
+﻿Balloon,Group,Part ID,Part,Quantity,STEP file,Part drawing,Assembly occurrences
+1,Wheels and axles,P024,52mm Steel Shaft - 8mm REX Iteration 3,2,52mm Steel Shaft - 8mm REX Iteration 3.step,52mm Steel Shaft - 8mm REX Iteration 3.dwg,52mm Steel Shaft - 8mm REX (GB)
+1,Wheels and axles,P028,52mm Steel Shaft - 8mm REX Iteration 4,2,52mm Steel Shaft - 8mm REX Iteration 4.step,52mm Steel Shaft - 8mm REX Iteration 4.dwg,52mm Steel Shaft - 8mm REX (GB)
+1,Wheels and axles,P030,104mm Mecanum Wheel Iteration 2,4,104mm Mecanum Wheel Iteration 2.step,104mm Mecanum Wheel Iteration 2.dwg,104mm Mecanum Wheel (GB)
+1,Wheels and axles,P031,Hex socket head cap screw M4x0.70 x 30 Iteration 2,16,Hex socket head cap screw M4x0.70 x 30 Iteration 2.step,Hex socket head cap screw M4x0.70 x 30 Iteration 2.dwg,Hex socket head cap screw M4x0.70 x 30
+1,Wheels and axles,P032,8x14x5mm Bearing - Round Bore Iteration 2,8,8x14x5mm Bearing - Round Bore Iteration 2.step,8x14x5mm Bearing - Round Bore Iteration 2.dwg,8x14x5mm Bearing - Round Bore (GB)
+2,YellowJacket motors,P022,435rpm Motor - Yellowjacket Iteration 2,4,435rpm Motor - Yellowjacket Iteration 2.step,435rpm Motor - Yellowjacket Iteration 2.dwg,435rpm Motor - Yellowjacket (GB)
+3,Timing pulleys,P026,16t HTD5 Pulley - 8mm REX Iteration 2,4,16t HTD5 Pulley - 8mm REX Iteration 2.step,16t HTD5 Pulley - 8mm REX Iteration 2.dwg,16t HTD5 Pulley - 8mm REX (GB)
+3,Timing pulleys,P033,24T HTD5 Pulley Iteration 2,4,24T HTD5 Pulley Iteration 2.step,24T HTD5 Pulley Iteration 2.dwg,24T HTD5 Pulley
+4,Outer rails,P034,Left rail Iteration 1,1,Left rail Iteration 1.step,Left rail Iteration 1.dwg,Left rail
+4,Outer rails,P035,Right rail Iteration 1,1,Right rail Iteration 1.step,Right rail Iteration 1.dwg,Right rail
+5,Inner rails,P040,Wilson inner rail A Iteration 1,1,Wilson inner rail A Iteration 1.step,Wilson inner rail A Iteration 1.dwg,Wilson inner rail A
+5,Inner rails,P041,Wilson inner rail B Iteration 1,1,Wilson inner rail B Iteration 1.step,Wilson inner rail B Iteration 1.dwg,Wilson inner rail B
+6,Motor plates,P037,Motor plate L Iteration 1,1,Motor plate L Iteration 1.step,Motor plate L Iteration 1.dwg,Motor plate L
+6,Motor plates,P038,Motor plate R Iteration 1,1,Motor plate R Iteration 1.step,Motor plate R Iteration 1.dwg,Motor plate R
+7,End channels,P036,8 hole front channel Iteration 1,1,8 hole front channel Iteration 1.step,8 hole front channel Iteration 1.dwg,8 hole front channel
+7,End channels,P039,Rear channel Iteration 1,1,Rear channel Iteration 1.step,Rear channel Iteration 1.dwg,Rear channel
+8,Blocks and standoffs,P021,51mm Standoff - 4 x 6 mm Iteration 2,9,51mm Standoff - 4 x 6 mm Iteration 2.step,51mm Standoff - 4 x 6 mm Iteration 2.dwg,51mm Standoff - 4/6mm
+8,Blocks and standoffs,P023,32mm Standoff - 4 x 6 mm Iteration 2,16,32mm Standoff - 4 x 6 mm Iteration 2.step,32mm Standoff - 4 x 6 mm Iteration 2.dwg,32mm Standoff - 4/6mm
+8,Blocks and standoffs,P025,52mm Standoff - 4 x 6 mm Iteration 2,9,52mm Standoff - 4 x 6 mm Iteration 2.step,52mm Standoff - 4 x 6 mm Iteration 2.dwg,52mm Standoff - 4/6mm
+8,Blocks and standoffs,P027,Dual Block Iteration 1,2,Dual Block Iteration 1.step,Dual Block Iteration 1.dwg,Dual Block (GB)
+8,Blocks and standoffs,P029,Quad Block Iteration 2,2,Quad Block Iteration 2.step,Quad Block Iteration 2.dwg,Quad Block (GB)

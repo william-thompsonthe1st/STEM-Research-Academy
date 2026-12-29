@@ -1,0 +1,5 @@
+*.step binary
+*.dwg binary
+*.png binary
+*.csv text eol=lf
+*.md text eol=lf

@@ -1,0 +1,13 @@
+﻿Balloon,Group,Part ID,Part,Quantity,STEP file,Part drawing,Assembly occurrences
+1,Base mount,P113,New Base Mount - Onshape Iteration 1,1,New Base Mount - Onshape Iteration 1.step,New Base Mount - Onshape Iteration 1.dwg,New Base Mount - Onshape
+2,Yaw stage,P114,Mount - Onshape Iteration 1,1,Mount - Onshape Iteration 1.step,Mount - Onshape Iteration 1.dwg,Mount - Onshape
+2,Yaw stage,P116,Yaw horn - Onshape Iteration 1,1,Yaw horn - Onshape Iteration 1.step,Yaw horn - Onshape Iteration 1.dwg,Yaw horn - Onshape
+2,Yaw stage,P117,Yaw bracket Iteration 1,1,Yaw bracket Iteration 1.step,Yaw bracket Iteration 1.dwg,Yaw bracket
+3,Pitch bracket and horn,P115,Pitch servo bracket - Onshape Iteration 1,1,Pitch servo bracket - Onshape Iteration 1.step,Pitch servo bracket - Onshape Iteration 1.dwg,Pitch servo bracket - Onshape
+3,Pitch bracket and horn,P119,Pitch horn Iteration 1,1,Pitch horn Iteration 1.step,Pitch horn Iteration 1.dwg,Pitch horn
+3,Pitch bracket and horn,P122,Pitch idler Iteration 1,1,Pitch idler Iteration 1.step,Pitch idler Iteration 1.dwg,Pitch idler
+4,Front carrier,P118,C270 carrier - horn mount Iteration 1,1,C270 carrier - horn mount Iteration 1.step,C270 carrier - horn mount Iteration 1.dwg,C270 carrier - horn mount
+5,Rear cap and fasteners,P120,Rear service cap Iteration 1,1,Rear service cap Iteration 1.step,Rear service cap Iteration 1.dwg,Rear service cap
+5,Rear cap and fasteners,P123,Cap screw M3 Iteration 1,4,Cap screw M3 Iteration 1.step,Cap screw M3 Iteration 1.dwg,Cap screw M3
+5,Rear cap and fasteners,P124,Retainer pad Iteration 1,2,Retainer pad Iteration 1.step,Retainer pad Iteration 1.dwg,Retainer pad
+6,Logitech C270,P121,Logitech C270 Iteration 1,1,Logitech C270 Iteration 1.step,Logitech C270 Iteration 1.dwg,Logitech C270

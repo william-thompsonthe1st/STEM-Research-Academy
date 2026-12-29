@@ -1,0 +1,20 @@
+﻿Balloon,Group,Part ID,Part,Quantity,STEP file,Part drawing,Assembly occurrences
+1,Wheels and axles,P043,52mm Steel Shaft - 8mm REX Iteration 5,4,52mm Steel Shaft - 8mm REX Iteration 5.step,52mm Steel Shaft - 8mm REX Iteration 5.dwg,52mm Steel Shaft - 8mm REX (GB)
+1,Wheels and axles,P049,Hex socket head cap screw M4x0.70 x 30 Iteration 3,16,Hex socket head cap screw M4x0.70 x 30 Iteration 3.step,Hex socket head cap screw M4x0.70 x 30 Iteration 3.dwg,Hex socket head cap screw M4x0.70 x 30
+1,Wheels and axles,P050,8x14x5mm Bearing - Round Bore Iteration 3,8,8x14x5mm Bearing - Round Bore Iteration 3.step,8x14x5mm Bearing - Round Bore Iteration 3.dwg,8x14x5mm Bearing - Round Bore (GB)
+1,Wheels and axles,P052,104mm Mecanum Wheel Iteration 3,4,104mm Mecanum Wheel Iteration 3.step,104mm Mecanum Wheel Iteration 3.dwg,104mm Mecanum Wheel (GB)
+2,YellowJacket motors,P045,435rpm Motor - Yellowjacket Iteration 3,4,435rpm Motor - Yellowjacket Iteration 3.step,435rpm Motor - Yellowjacket Iteration 3.dwg,435rpm Motor - Yellowjacket (GB)
+3,Timing pulleys,P046,16t HTD5 Pulley - 8mm REX Iteration 3,4,16t HTD5 Pulley - 8mm REX Iteration 3.step,16t HTD5 Pulley - 8mm REX Iteration 3.dwg,16t HTD5 Pulley - 8mm REX (GB)
+3,Timing pulleys,P051,24T HTD5 Pulley Iteration 3,4,24T HTD5 Pulley Iteration 3.step,24T HTD5 Pulley Iteration 3.dwg,24T HTD5 Pulley
+4,Kaitlin frame panels,P054,Kaitlin frame 2 Iteration 1,1,Kaitlin frame 2 Iteration 1.step,Kaitlin frame 2 Iteration 1.dwg,Kaitlin Part 2
+4,Kaitlin frame panels,P056,Kaitlin frame 1 Iteration 1,1,Kaitlin frame 1 Iteration 1.step,Kaitlin frame 1 Iteration 1.dwg,Kaitlin Part 1
+4,Kaitlin frame panels,P059,Kaitlin frame 5 Iteration 1,1,Kaitlin frame 5 Iteration 1.step,Kaitlin frame 5 Iteration 1.dwg,Kaitlin Part 5
+4,Kaitlin frame panels,P060,Kaitlin frame 4 Iteration 1,1,Kaitlin frame 4 Iteration 1.step,Kaitlin frame 4 Iteration 1.dwg,Kaitlin Part 4
+5,Motor plates,P055,Kaitlin frame 6 Iteration 1,1,Kaitlin frame 6 Iteration 1.step,Kaitlin frame 6 Iteration 1.dwg,Kaitlin Part 6
+5,Motor plates,P058,Kaitlin frame 3 Iteration 1,1,Kaitlin frame 3 Iteration 1.step,Kaitlin frame 3 Iteration 1.dwg,Kaitlin Part 3
+6,End channels,P053,Kaitlin 9 Hole U-Channel Iteration 1,1,Kaitlin 9 Hole U-Channel Iteration 1.step,Kaitlin 9 Hole U-Channel Iteration 1.dwg,Kaitlin 9 Hole U-Channel (GB)
+6,End channels,P057,Kaitlin 9 Hole Lowside U-Channel Iteration 1,1,Kaitlin 9 Hole Lowside U-Channel Iteration 1.step,Kaitlin 9 Hole Lowside U-Channel Iteration 1.dwg,Kaitlin 9 Hole Lowside U-Channel (GB)
+7,Blocks and standoffs,P042,52mm Standoff - 4 x 6 mm Iteration 3,18,52mm Standoff - 4 x 6 mm Iteration 3.step,52mm Standoff - 4 x 6 mm Iteration 3.dwg,52mm Standoff - 4/6mm
+7,Blocks and standoffs,P044,32mm Standoff - 4 x 6 mm Iteration 3,16,32mm Standoff - 4 x 6 mm Iteration 3.step,32mm Standoff - 4 x 6 mm Iteration 3.dwg,32mm Standoff - 4/6mm
+7,Blocks and standoffs,P047,Dual Block Iteration 2,2,Dual Block Iteration 2.step,Dual Block Iteration 2.dwg,Dual Block (GB)
+7,Blocks and standoffs,P048,Quad Block Iteration 3,2,Quad Block Iteration 3.step,Quad Block Iteration 3.dwg,Quad Block (GB)

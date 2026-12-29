@@ -1,0 +1,21 @@
+﻿Balloon,Group,Part ID,Part,Quantity,STEP file,Part drawing,Assembly occurrences
+1,Wheels and axles,P004,52mm Steel Shaft - 8mm REX Iteration 1,2,52mm Steel Shaft - 8mm REX Iteration 1.step,52mm Steel Shaft - 8mm REX Iteration 1.dwg,52mm Steel Shaft - 8mm REX (GB)
+1,Wheels and axles,P007,52mm Steel Shaft - 8mm REX Iteration 2,2,52mm Steel Shaft - 8mm REX Iteration 2.step,52mm Steel Shaft - 8mm REX Iteration 2.dwg,52mm Steel Shaft - 8mm REX (GB)
+1,Wheels and axles,P009,104mm Mecanum Wheel Iteration 1,4,104mm Mecanum Wheel Iteration 1.step,104mm Mecanum Wheel Iteration 1.dwg,104mm Mecanum Wheel (GB)
+1,Wheels and axles,P010,Hex socket head cap screw M4x0.70 x 30 Iteration 1,16,Hex socket head cap screw M4x0.70 x 30 Iteration 1.step,Hex socket head cap screw M4x0.70 x 30 Iteration 1.dwg,Hex socket head cap screw M4x0.70 x 30
+1,Wheels and axles,P011,8x14x5mm Bearing - Round Bore Iteration 1,8,8x14x5mm Bearing - Round Bore Iteration 1.step,8x14x5mm Bearing - Round Bore Iteration 1.dwg,8x14x5mm Bearing - Round Bore (GB)
+2,YellowJacket motors,P002,435rpm Motor - Yellowjacket Iteration 1,4,435rpm Motor - Yellowjacket Iteration 1.step,435rpm Motor - Yellowjacket Iteration 1.dwg,435rpm Motor - Yellowjacket (GB)
+3,Timing pulleys,P006,16t HTD5 Pulley - 8mm REX Iteration 1,4,16t HTD5 Pulley - 8mm REX Iteration 1.step,16t HTD5 Pulley - 8mm REX Iteration 1.dwg,16t HTD5 Pulley - 8mm REX (GB)
+3,Timing pulleys,P012,24T HTD5 Pulley Iteration 1,4,24T HTD5 Pulley Iteration 1.step,24T HTD5 Pulley Iteration 1.dwg,24T HTD5 Pulley
+4,Wilson belts,P014,Wilson 72T 5M - 16T to 24T Iteration 1,4,Wilson 72T 5M - 16T to 24T Iteration 1.step,Wilson 72T 5M - 16T to 24T Iteration 1.dwg,Wilson 72T 5M - 16T to 24T
+5,Side rails and webs,P015,Belt drive outer rail L Iteration 1,1,Belt drive outer rail L Iteration 1.step,Belt drive outer rail L Iteration 1.dwg,72T Outer rail L
+5,Side rails and webs,P016,Belt drive outer rail R Iteration 1,1,Belt drive outer rail R Iteration 1.step,Belt drive outer rail R Iteration 1.dwg,72T Outer rail R
+5,Side rails and webs,P019,Belt drive chassis web R Iteration 1,1,Belt drive chassis web R Iteration 1.step,Belt drive chassis web R Iteration 1.dwg,72T Chassis web R
+5,Side rails and webs,P020,Belt drive chassis web L Iteration 1,1,Belt drive chassis web L Iteration 1.step,Belt drive chassis web L Iteration 1.dwg,72T Chassis web L
+6,Motor plates,P017,Belt drive motor plate L Iteration 1,1,Belt drive motor plate L Iteration 1.step,Belt drive motor plate L Iteration 1.dwg,72T Motor plate L
+6,Motor plates,P018,Belt drive motor plate R Iteration 1,1,Belt drive motor plate R Iteration 1.step,Belt drive motor plate R Iteration 1.dwg,72T Motor plate R
+7,Cross channel,P013,Rear cross channel Iteration 1,1,Rear cross channel Iteration 1.step,Rear cross channel Iteration 1.dwg,Rear cross channel
+8,Blocks and standoffs,P001,51mm Standoff - 4 x 6 mm Iteration 1,9,51mm Standoff - 4 x 6 mm Iteration 1.step,51mm Standoff - 4 x 6 mm Iteration 1.dwg,51mm Standoff - 4/6mm
+8,Blocks and standoffs,P003,32mm Standoff - 4 x 6 mm Iteration 1,16,32mm Standoff - 4 x 6 mm Iteration 1.step,32mm Standoff - 4 x 6 mm Iteration 1.dwg,32mm Standoff - 4/6mm
+8,Blocks and standoffs,P005,52mm Standoff - 4 x 6 mm Iteration 1,9,52mm Standoff - 4 x 6 mm Iteration 1.step,52mm Standoff - 4 x 6 mm Iteration 1.dwg,52mm Standoff - 4/6mm
+8,Blocks and standoffs,P008,Quad Block Iteration 1,2,Quad Block Iteration 1.step,Quad Block Iteration 1.dwg,Quad Block (GB)

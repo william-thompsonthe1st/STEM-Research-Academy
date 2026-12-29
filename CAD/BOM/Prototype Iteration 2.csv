@@ -1,0 +1,63 @@
+﻿Balloon,Group,Part ID,Part,Quantity,STEP file,Part drawing,Assembly occurrences
+1,Wheels and axles,P004,52mm Steel Shaft - 8mm REX Iteration 1,2,52mm Steel Shaft - 8mm REX Iteration 1.step,52mm Steel Shaft - 8mm REX Iteration 1.dwg,52mm Steel Shaft - 8mm REX (GB)
+1,Wheels and axles,P007,52mm Steel Shaft - 8mm REX Iteration 2,2,52mm Steel Shaft - 8mm REX Iteration 2.step,52mm Steel Shaft - 8mm REX Iteration 2.dwg,52mm Steel Shaft - 8mm REX (GB)
+1,Wheels and axles,P009,104mm Mecanum Wheel Iteration 1,4,104mm Mecanum Wheel Iteration 1.step,104mm Mecanum Wheel Iteration 1.dwg,104mm Mecanum Wheel (GB)
+1,Wheels and axles,P010,Hex socket head cap screw M4x0.70 x 30 Iteration 1,16,Hex socket head cap screw M4x0.70 x 30 Iteration 1.step,Hex socket head cap screw M4x0.70 x 30 Iteration 1.dwg,Hex socket head cap screw M4x0.70 x 30
+1,Wheels and axles,P011,8x14x5mm Bearing - Round Bore Iteration 1,8,8x14x5mm Bearing - Round Bore Iteration 1.step,8x14x5mm Bearing - Round Bore Iteration 1.dwg,8x14x5mm Bearing - Round Bore (GB)
+2,Motors and transmission,P002,435rpm Motor - Yellowjacket Iteration 1,4,435rpm Motor - Yellowjacket Iteration 1.step,435rpm Motor - Yellowjacket Iteration 1.dwg,435rpm Motor - Yellowjacket (GB)
+2,Motors and transmission,P006,16t HTD5 Pulley - 8mm REX Iteration 1,4,16t HTD5 Pulley - 8mm REX Iteration 1.step,16t HTD5 Pulley - 8mm REX Iteration 1.dwg,16t HTD5 Pulley - 8mm REX (GB)
+2,Motors and transmission,P012,24T HTD5 Pulley Iteration 1,4,24T HTD5 Pulley Iteration 1.step,24T HTD5 Pulley Iteration 1.dwg,24T HTD5 Pulley
+2,Motors and transmission,P014,Wilson 72T 5M - 16T to 24T Iteration 1,4,Wilson 72T 5M - 16T to 24T Iteration 1.step,Wilson 72T 5M - 16T to 24T Iteration 1.dwg,Wilson 72T 5M - 16T to 24T
+2,Motors and transmission,P017,Belt drive motor plate L Iteration 1,1,Belt drive motor plate L Iteration 1.step,Belt drive motor plate L Iteration 1.dwg,72T Motor plate L
+2,Motors and transmission,P018,Belt drive motor plate R Iteration 1,1,Belt drive motor plate R Iteration 1.step,Belt drive motor plate R Iteration 1.dwg,72T Motor plate R
+3,Chassis and deck,P001,51mm Standoff - 4 x 6 mm Iteration 1,9,51mm Standoff - 4 x 6 mm Iteration 1.step,51mm Standoff - 4 x 6 mm Iteration 1.dwg,51mm Standoff - 4/6mm
+3,Chassis and deck,P003,32mm Standoff - 4 x 6 mm Iteration 1,16,32mm Standoff - 4 x 6 mm Iteration 1.step,32mm Standoff - 4 x 6 mm Iteration 1.dwg,32mm Standoff - 4/6mm
+3,Chassis and deck,P005,52mm Standoff - 4 x 6 mm Iteration 1,9,52mm Standoff - 4 x 6 mm Iteration 1.step,52mm Standoff - 4 x 6 mm Iteration 1.dwg,52mm Standoff - 4/6mm
+3,Chassis and deck,P008,Quad Block Iteration 1,2,Quad Block Iteration 1.step,Quad Block Iteration 1.dwg,Quad Block (GB)
+3,Chassis and deck,P013,Rear cross channel Iteration 1,1,Rear cross channel Iteration 1.step,Rear cross channel Iteration 1.dwg,Rear cross channel
+3,Chassis and deck,P015,Belt drive outer rail L Iteration 1,1,Belt drive outer rail L Iteration 1.step,Belt drive outer rail L Iteration 1.dwg,72T Outer rail L
+3,Chassis and deck,P016,Belt drive outer rail R Iteration 1,1,Belt drive outer rail R Iteration 1.step,Belt drive outer rail R Iteration 1.dwg,72T Outer rail R
+3,Chassis and deck,P019,Belt drive chassis web R Iteration 1,1,Belt drive chassis web R Iteration 1.step,Belt drive chassis web R Iteration 1.dwg,72T Chassis web R
+3,Chassis and deck,P020,Belt drive chassis web L Iteration 1,1,Belt drive chassis web L Iteration 1.step,Belt drive chassis web L Iteration 1.dwg,72T Chassis web L
+3,Chassis and deck,P061,Body floor Iteration 1,1,Body floor Iteration 1.step,Body floor Iteration 1.dwg,Body floor
+4,Enclosure and pan,P089,Enclosure wall R Iteration 1,1,Enclosure wall R Iteration 1.step,Enclosure wall R Iteration 1.dwg,Enclosure wall R
+4,Enclosure and pan,P090,Enclosure wall L Iteration 1,1,Enclosure wall L Iteration 1.step,Enclosure wall L Iteration 1.dwg,Enclosure wall L
+4,Enclosure and pan,P091,Original roof Iteration 1,1,Original roof Iteration 1.step,Original roof Iteration 1.dwg,Original roof
+4,Enclosure and pan,P110,Rear bulkhead Iteration 1,1,Rear bulkhead Iteration 1.step,Rear bulkhead Iteration 1.dwg,Rear bulkhead
+4,Enclosure and pan,P111,Bellypan Iteration 1,1,Bellypan Iteration 1.step,Bellypan Iteration 1.dwg,Bellypan
+4,Enclosure and pan,P112,Side shelf Iteration 1,2,Side shelf Iteration 1.step,Side shelf Iteration 1.dwg,Side shelf
+5,Servo parts (2 units),P092,2000-0025-0002 top case Iteration 1,2,2000-0025-0002 top case Iteration 1.step,2000-0025-0002 top case Iteration 1.dwg,2000-0025-0002 top case
+5,Servo parts (2 units),P093,2000-0025-0002 midcase Iteration 1,2,2000-0025-0002 midcase Iteration 1.step,2000-0025-0002 midcase Iteration 1.dwg,2000-0025-0002 midcase
+5,Servo parts (2 units),P094,2000-0025-0002 bottom case Iteration 1,2,2000-0025-0002 bottom case Iteration 1.step,2000-0025-0002 bottom case Iteration 1.dwg,2000-0025-0002 bottom case
+5,Servo parts (2 units),P095,Wire boot Iteration 1,2,Wire boot Iteration 1.step,Wire boot Iteration 1.dwg,Wire boot
+5,Servo parts (2 units),P096,H25T spline Iteration 1,2,H25T spline Iteration 1.step,H25T spline Iteration 1.dwg,H25T spline
+5,Servo parts (2 units),P097,Case screw Iteration 1,8,Case screw Iteration 1.step,Case screw Iteration 1.dwg,Case screw
+6,Servo gears and mounts,P098,2000 servo plate Iteration 1,2,2000 servo plate Iteration 1.step,2000 servo plate Iteration 1.dwg,2000 servo plate
+6,Servo gears and mounts,P099,Flanged bearing tube Iteration 1,2,Flanged bearing tube Iteration 1.step,Flanged bearing tube Iteration 1.dwg,Flanged bearing tube
+6,Servo gears and mounts,P100,Outboard journal Iteration 1,2,Outboard journal Iteration 1.step,Outboard journal Iteration 1.dwg,Outboard journal
+6,Servo gears and mounts,P101,Bearing anchor Iteration 1,8,Bearing anchor Iteration 1.step,Bearing anchor Iteration 1.dwg,Bearing anchor
+6,Servo gears and mounts,P102,Servo pillar Iteration 1,8,Servo pillar Iteration 1.step,Servo pillar Iteration 1.dwg,Servo pillar
+6,Servo gears and mounts,P103,Servo tie Iteration 1,8,Servo tie Iteration 1.step,Servo tie Iteration 1.dwg,Servo tie
+6,Servo gears and mounts,P104,Servo mount screw Iteration 1,8,Servo mount screw Iteration 1.step,Servo mount screw Iteration 1.dwg,Servo mount screw
+6,Servo gears and mounts,P105,H25T 20T pinion Iteration 1,2,H25T 20T pinion Iteration 1.step,H25T 20T pinion Iteration 1.dwg,H25T 20T pinion
+6,Servo gears and mounts,P106,M3 spline retainer Iteration 1,2,M3 spline retainer Iteration 1.step,M3 spline retainer Iteration 1.dwg,M3 spline retainer
+6,Servo gears and mounts,P107,Output gear 32T Iteration 1,2,Output gear 32T Iteration 1.step,Output gear 32T Iteration 1.dwg,Output gear 32T
+6,Servo gears and mounts,P108,Servo drive shaft R Iteration 1,1,Servo drive shaft R Iteration 1.step,Servo drive shaft R Iteration 1.dwg,Servo drive shaft R
+6,Servo gears and mounts,P109,Servo drive shaft L Iteration 1,1,Servo drive shaft L Iteration 1.step,Servo drive shaft L Iteration 1.dwg,Servo drive shaft L
+7,Hinges and fasteners,P070,Deck hinge L Iteration 1,1,Deck hinge L Iteration 1.step,Deck hinge L Iteration 1.dwg,Deck hinge L
+7,Hinges and fasteners,P071,Hinge pin Iteration 1,2,Hinge pin Iteration 1.step,Hinge pin Iteration 1.dwg,Hinge pin
+7,Hinges and fasteners,P072,M4 hinge fastener Iteration 1,20,M4 hinge fastener Iteration 1.step,M4 hinge fastener Iteration 1.dwg,M4 hinge fastener
+7,Hinges and fasteners,P073,Hinge lock collar Iteration 1,20,Hinge lock collar Iteration 1.step,Hinge lock collar Iteration 1.dwg,Hinge lock collar
+7,Hinges and fasteners,P074,Deck hinge R Iteration 1,1,Deck hinge R Iteration 1.step,Deck hinge R Iteration 1.dwg,Deck hinge R
+7,Hinges and fasteners,P083,Door hinge L Iteration 1,1,Door hinge L Iteration 1.step,Door hinge L Iteration 1.dwg,Door hinge L
+7,Hinges and fasteners,P087,Door hinge R Iteration 1,1,Door hinge R Iteration 1.step,Door hinge R Iteration 1.dwg,Door hinge R
+8,Cranks and links,P077,Keyed crank socket L Iteration 1,1,Keyed crank socket L Iteration 1.step,Keyed crank socket L Iteration 1.dwg,Keyed crank socket L
+8,Cranks and links,P078,Input crank L Iteration 1,4,Input crank L Iteration 1.step,Input crank L Iteration 1.dwg,Door coupler L / Door coupler R / Input crank L / Input crank R
+8,Cranks and links,P079,Keyed crank socket R Iteration 1,1,Keyed crank socket R Iteration 1.step,Keyed crank socket R Iteration 1.dwg,Keyed crank socket R
+8,Cranks and links,P080,Elbow shoulder pin Iteration 1,2,Elbow shoulder pin Iteration 1.step,Elbow shoulder pin Iteration 1.dwg,Elbow shoulder pin
+8,Cranks and links,P081,Elbow spacer Iteration 1,2,Elbow spacer Iteration 1.step,Elbow spacer Iteration 1.dwg,Elbow spacer
+9,Ramp panel,P082,Ramp door Iteration 1,1,Ramp door Iteration 1.step,Ramp door Iteration 1.dwg,Ramp door
+10,Clevises and pins,P084,Ramp clevis L Iteration 1,1,Ramp clevis L Iteration 1.step,Ramp clevis L Iteration 1.dwg,Ramp clevis L
+10,Clevises and pins,P085,M5 edge fastener Iteration 1,2,M5 edge fastener Iteration 1.step,M5 edge fastener Iteration 1.dwg,M5 edge fastener
+10,Clevises and pins,P086,Clevis shoulder pin Iteration 1,2,Clevis shoulder pin Iteration 1.step,Clevis shoulder pin Iteration 1.dwg,Clevis shoulder pin
+10,Clevises and pins,P088,Ramp clevis R Iteration 1,1,Ramp clevis R Iteration 1.step,Ramp clevis R Iteration 1.dwg,Ramp clevis R
