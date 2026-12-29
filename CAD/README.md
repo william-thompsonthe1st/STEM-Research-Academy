@@ -26,7 +26,7 @@ Open a STEP assembly to inspect the complete model. Each file includes the compo
 
 The DWG files use millimetres and third-angle orthographic views. The isometric view is for orientation. Use Zoom Extents to display the whole sheet in model space. Numbered balloons refer to groups in the assembly BOM. The quantity column counts individual component occurrences, including the pieces inside each modeled unit. The CSV expands each group into individual parts. For example, the two servo units in A05 contain 18 component occurrences.
 
-Each [part drawing](Drawings/Parts/) has a P-number balloon and lists the parent assemblies. Iteration numbers distinguish model exports. Repeated commercial components may share a specification across iterations. A source solid used under several assembly names has one standalone file and the CSV records those names.
+87 unique [part drawings](Drawings/Parts/) cover 124 STEP files. Parts with matching geometry share one drawing, even when mounted in different orientations. The Drawing ID column in each CSV points to the retained sheet. Each [part drawing](Drawings/Parts/) has a P-number balloon and lists the parent assemblies. Iteration numbers distinguish model exports. Repeated commercial components may share a specification across iterations. A source solid used under several assembly names has one standalone file and the CSV records those names.
 
 ## Scope and checks
 
