@@ -23,10 +23,11 @@ class VisionEnvironmentTests(unittest.TestCase):
                 export.mkdir()
                 with patch.dict("os.environ", {"VISION_SITE_PACKAGES": str(site_packages), "VISION_MODEL": str(export)}):
                     manager = VisionManager({})
-                    model = manager._load_model()
+                    # Exercise addsitedir even when real Ultralytics is installed in the test venv.
+                    with patch.object(sys, "path", []):
+                        model = manager._load_model()
                 self.assertEqual(model.model_path, str(export.resolve()))
             finally:
-                sys.path[:] = [path for path in sys.path if path != str(site_packages)]
                 sys.modules.pop("ultralytics", None)
                 if previous_module is not None:
                     sys.modules["ultralytics"] = previous_module

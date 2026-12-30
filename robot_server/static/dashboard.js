@@ -232,7 +232,19 @@
     context.clearRect(0, 0, canvas.width, canvas.height);
   }
 
+  const reportDialog = document.querySelector('#person-report');
+  let waitForNeutral = false;
+  function stopForReport() {
+    waitForNeutral = true;
+    delete document.body.dataset.deadman;
+    killAll();
+  }
+  const updateReportButton = window.setupPersonReports?.(
+    reportDialog, stopForReport, () => Date.now() + serverClockOffset, showToast
+  );
+
   function renderVision(source, data) {
+    updateReportButton?.(source, data);
     const button = document.querySelector(`[data-vision-toggle="${source}"]`);
     const label = document.querySelector(`[data-vision-status="${source}"]`);
     const canvas = document.querySelector(`[data-vision-overlay="${source}"]`);
@@ -375,6 +387,7 @@
       killAll(true);
       return;
     }
+    if (reportDialog.open) return;
     if (key === ' ') {
       event.preventDefault();
       killBig(true);
@@ -424,6 +437,7 @@
   });
 
   window.addEventListener('keyup', event => {
+    if (reportDialog.open) return;
     const key = event.key.toLowerCase();
     if (bigKeys.has(key)) {
       event.preventDefault();
@@ -604,7 +618,21 @@
   let gamepadWasMoving = false;
   const calibration = {a: null, b: null};
   function reportEvent(kind, source, message) { fetch('/api/events', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({kind, source, message}), cache: 'no-store'}).catch(() => {}); }
-  async function refreshEvents() { try { const data = await (await fetch('/api/events', {cache: 'no-store'})).json(); document.querySelector('#event-list').innerHTML = (data.events || []).slice(0, 8).map(e => `<li><time>${new Date(e.at_ms).toLocaleTimeString()}</time> ${e.message}</li>`).join('') || '<li>No mission events yet.</li>'; } catch (_) {} }
+  async function refreshEvents() {
+    try {
+      const data = await (await fetch('/api/events', {cache: 'no-store'})).json();
+      const items = (data.events || []).slice(0, 8).map(event => {
+        const item = document.createElement('li');
+        const time = document.createElement('time');
+        time.textContent = new Date(event.at_ms).toLocaleTimeString();
+        item.append(time, ' ', event.message);
+        return item;
+      });
+      const list = document.querySelector('#event-list');
+      list.replaceChildren(...items);
+      if (!items.length) list.appendChild(document.createElement('li')).textContent = 'No mission events yet.';
+    } catch (_) {}
+  }
   async function takeSnapshot(source) { try { const response = await fetch(`/api/snapshots/${source}`, {method: 'POST', cache: 'no-store'}); const data = await response.json(); if (!response.ok) throw Error(data.error); window.open(data.url, '_blank', 'noopener'); showToast('Snapshot saved'); refreshEvents(); } catch (error) { showToast(error.message || 'Snapshot unavailable'); } }
   function startCalibration(id) { calibration[id] = {until: Date.now() + 20000, values: []}; document.querySelector(`#scout-${id}-calibration`).value = 'Calibrating… keep area clear'; reportEvent('calibration', `larp-${id}`, 'CSI calibration started'); }
   function sampleCalibration(id, level) { const item = calibration[id]; if (!item) return; item.values.push(level); if (Date.now() < item.until) return; const baseline = item.values.reduce((a, b) => a + b, 0) / Math.max(1, item.values.length); document.querySelector(`#scout-${id}-calibration`).value = `Baseline ${Math.round(baseline)}% · suggested alert ${Math.min(100, Math.round(baseline + 15))}%`; calibration[id] = null; refreshEvents(); }
@@ -612,10 +640,44 @@
   document.querySelectorAll('[data-calibrate]').forEach(button => button.addEventListener('click', () => startCalibration(button.dataset.calibrate)));
   deadman.addEventListener('change', () => { killAll(); reportEvent('safety', 'dashboard', `Dead-man mode ${deadman.checked ? 'enabled' : 'disabled'}`); });
   cameraProfile.addEventListener('change', async () => { const profile = cameraProfile.value; killBig(); try { const response = await fetch('/api/camera/profile', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({profile}), cache: 'no-store'}); const data = await response.json(); if (!response.ok) throw Error(data.error); cameraImage.removeAttribute('src'); window.requestAnimationFrame(() => { if (activeRobotTab === '3tsahur') cameraImage.src = `${cameraImage.dataset.streamSrc}?profile=${Date.now()}`; }); reportEvent('camera-profile', '3tsahur', `Camera profile: ${profile}`); showToast(`Camera set to ${data.width}x${data.height} @ ${data.fps} FPS`); } catch (error) { showToast(error.message || 'Camera profile unavailable'); } });
-  window.addEventListener('keydown', event => { if (deadman.checked && event.key === 'Shift') document.body.dataset.deadman = 'held'; });
-  window.addEventListener('keyup', event => { if (deadman.checked && event.key === 'Shift') { delete document.body.dataset.deadman; killAll(); } });
+  window.addEventListener('keydown', event => { if (!reportDialog.open && deadman.checked && event.key === 'Shift') document.body.dataset.deadman = 'held'; });
+  window.addEventListener('keyup', event => { if (!reportDialog.open && deadman.checked && event.key === 'Shift') { delete document.body.dataset.deadman; killAll(); } });
   window.setInterval(refreshEvents, 2000);
-  window.setInterval(() => { const pad = navigator.getGamepads?.()[0]; if (!pad || activeRobotTab !== '3tsahur') return; const held = Boolean(pad.buttons[0]?.pressed); if (deadman.checked && !held) { delete document.body.dataset.deadman; if (gamepadWasMoving) killBig(); gamepadWasMoving = false; lastGamepadSignature = ''; return; } if (deadman.checked) document.body.dataset.deadman = 'held'; const forward = Math.abs(pad.axes[1] || 0) > .18 ? -(pad.axes[1] || 0) : 0; const strafe = Math.abs(pad.axes[0] || 0) > .18 ? pad.axes[0] : 0; const rotate = Math.abs(pad.axes[2] || 0) > .18 ? pad.axes[2] : 0; const moving = Boolean(forward || strafe || rotate); const command = {forward, strafe, rotate, speed: Number(speed.value) / 100}; const signature = JSON.stringify(command); const now = performance.now(); if (moving && (signature !== lastGamepadSignature || now - lastGamepadSentAt >= 80)) { sendBig(true, command); lastGamepadSignature = signature; lastGamepadSentAt = now; } else if (!moving && gamepadWasMoving) { sendBig(true, {forward: 0, strafe: 0, rotate: 0, speed: 0}, true); lastGamepadSignature = ''; } gamepadWasMoving = moving; }, 100);
+  window.setInterval(() => {
+    const pad = navigator.getGamepads?.()[0];
+    if (!pad || activeRobotTab !== '3tsahur' || reportDialog.open) return;
+    const held = Boolean(pad.buttons[0]?.pressed);
+    const forward = Math.abs(pad.axes[1] || 0) > .18 ? -(pad.axes[1] || 0) : 0;
+    const strafe = Math.abs(pad.axes[0] || 0) > .18 ? pad.axes[0] : 0;
+    const rotate = Math.abs(pad.axes[2] || 0) > .18 ? pad.axes[2] : 0;
+    const moving = Boolean(forward || strafe || rotate);
+    if (waitForNeutral) {
+      if (!moving && !held) waitForNeutral = false;
+      gamepadWasMoving = false;
+      lastGamepadSignature = '';
+      return;
+    }
+    if (deadman.checked && !held) {
+      delete document.body.dataset.deadman;
+      if (gamepadWasMoving) killBig();
+      gamepadWasMoving = false;
+      lastGamepadSignature = '';
+      return;
+    }
+    if (deadman.checked) document.body.dataset.deadman = 'held';
+    const command = {forward, strafe, rotate, speed: Number(speed.value) / 100};
+    const signature = JSON.stringify(command);
+    const now = performance.now();
+    if (moving && (signature !== lastGamepadSignature || now - lastGamepadSentAt >= 80)) {
+      sendBig(true, command);
+      lastGamepadSignature = signature;
+      lastGamepadSentAt = now;
+    } else if (!moving && gamepadWasMoving) {
+      sendBig(true, {forward: 0, strafe: 0, rotate: 0, speed: 0}, true);
+      lastGamepadSignature = '';
+    }
+    gamepadWasMoving = moving;
+  }, 100);
   activateOnlySelectedCamera(activeRobotTab);
   refreshStatus();
   refreshScout('a');

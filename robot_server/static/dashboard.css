@@ -90,6 +90,25 @@ button { touch-action: manipulation; }
 .vision-toggle[aria-pressed="true"] { border-color: var(--lime); color: #172307; background: var(--lime); }
 .vision-status { position: absolute; z-index: 4; top: 52px; left: 18px; max-width: 75%; color: #d0f7ff; font: 700 10px/1.25 ui-monospace, monospace; text-shadow: 0 1px 3px #000; }
 .snapshot-button { position: absolute; z-index: 4; top: 16px; left: 132px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 999px; background: rgba(5,18,20,.86); color: var(--ink); font-size: 10px; font-weight: 800; cursor: pointer; }
+.report-button { position: absolute; z-index: 4; top: 16px; right: 12px; padding: 8px 12px; border: 1px solid var(--lime); border-radius: 999px; background: var(--surface); color: var(--lime); font-size: 11px; font-weight: 800; cursor: pointer; }
+#person-report { width: min(560px, 95vw); max-height: 94dvh; padding: 18px; background: var(--surface); color: var(--ink); border: 1px solid var(--line-bright); border-radius: 16px; }
+#person-report::backdrop { background: rgba(0,0,0,.72); }
+#person-report header, #person-report footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#person-report h2 { margin: 0; font-size: 20px; }
+#person-report p { font-size: 13px; line-height: 1.4; color: var(--muted); margin: 10px 0; }
+#person-report #report-frame { color: var(--cyan); }
+#person-report fieldset { min-width: 0; padding: 0; margin: 16px 0; border: 0; }
+#person-report legend { padding: 0; color: var(--lime); font-weight: 700; }
+#person-report .report-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 9px; align-items: end; }
+#person-report label { display: grid; min-width: 0; font-size: 12px; font-weight: 600; gap: 4px; }
+#person-report input, #person-report select, #person-report footer button { min-width: 0; width: 100%; font: inherit; font-size: 14px; padding: 9px; border-radius: 7px; color: var(--ink); background: #080b0b; border: 1px solid var(--line-bright); }
+#person-report button { width: auto; cursor: pointer; }
+#person-report #report-download { color: #101614; background: var(--lime); font-weight: 750; }
+#person-report :disabled { opacity: .65; cursor: default; }
+@media (max-width: 460px) {
+  #person-report .report-row { grid-template-columns: 1fr; padding-top: 10px; border-top: 1px solid var(--line); }
+  #person-report footer button { padding: 9px 4px; font-size: 12px; }
+}
 .calibrate { margin-top: 8px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; background: transparent; color: var(--muted); font-size: 9px; font-weight: 800; cursor: pointer; }
 .csi-sensor > output { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; }
 .mission-tools { position: fixed; z-index: 8; right: 16px; bottom: 16px; width: min(320px, calc(100% - 32px)); padding: 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: linear-gradient(145deg, rgba(20,31,29,.98), rgba(8,13,12,.99)); color: var(--muted); font-size: 10px; box-shadow: 0 18px 45px rgba(0,0,0,.35); }

@@ -43,6 +43,16 @@ The next line estimates dominant colors in the upper and lower center of the box
 
 By default the detector requests COCO class 0 only. To add bag context, set `VISION_BAG_CONTEXT=1` in `/etc/stem-research-academy/config.env` and restart the dashboard while stationary. This requests backpack, handbag and suitcase candidates in the same pass. A bag center inside exactly one person's box yields a **Near** label. No bag boxes are published and proximity does not establish ownership. Set the value to 0 to restore strict class filtering.
 
+## Document a person's reported details
+
+When a person is detected, choose **Report** on that camera. This sends stop commands to all three robots. The dialog uses a frozen set of detection results and a UTC result timestamp. Select the person by frame number, position and clothing colors. Confirm the match before entering anything. The number can refer to someone else in a later frame.
+
+Enter gender, ethnicity, age or age range, preferred language and other details only when provided. Each entry needs its own source. Leave unavailable fields blank. They export with a null value and an unknown source. The model makes no demographic predictions.
+
+**Download JSON** saves only the selected person to the browser's download location. The file separates reported demographics from camera estimates and contains no picture. Treat the file as sensitive. Use your organization's approved storage and retention procedures. No report data is sent to the Pi, shared timeline or browser storage.
+
+You can switch people within the frozen result. Drafts stay separate until **Close & clear** discards them all. Download each report you need before closing. While the dialog is open, typing and gamepad motion are blocked from driving. **Esc** still sends a stop to all robots. Return the gamepad to neutral before resuming.
+
 ## Reproduce the person-only annotations
 
 On a workstation, use the [Ultralytics COCO 2017 detection labels](https://github.com/ultralytics/assets/releases/download/v0.0.0/coco2017labels.zip). This tool expects YOLO text annotations, not native COCO JSON.
