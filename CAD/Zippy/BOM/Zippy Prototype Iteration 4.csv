@@ -1,0 +1,20 @@
+﻿Balloon,Group,Part ID,Part,Quantity,STEP file,Part drawing,Assembly occurrences
+1,Chassis,P003,Zippy Drilled Alt chassis Prototype Iteration 3,1,Zippy Drilled Alt chassis Prototype Iteration 3.step,Zippy Drilled Alt chassis Prototype Iteration 3.dwg,Drilled Alt chassis
+2,Guide and mounts,P004,Zippy Guide cage Prototype Iteration 3,1,Zippy Guide cage Prototype Iteration 3.step,Zippy Guide cage Prototype Iteration 3.dwg,Guide cage
+2,Guide and mounts,P005,Zippy Low spacer Prototype Iteration 3,2,Zippy Low spacer Prototype Iteration 3.step,Zippy Low spacer Prototype Iteration 3.dwg,Low spacer
+2,Guide and mounts,P006,Zippy Short clamp screw Prototype Iteration 3,2,Zippy Short clamp screw Prototype Iteration 3.step,Zippy Short clamp screw Prototype Iteration 3.dwg,Short clamp screw
+2,Guide and mounts,P007,Zippy High spacer Prototype Iteration 3,2,Zippy High spacer Prototype Iteration 3.step,Zippy High spacer Prototype Iteration 3.dwg,High spacer
+2,Guide and mounts,P008,Zippy Long clamp screw Prototype Iteration 3,2,Zippy Long clamp screw Prototype Iteration 3.step,Zippy Long clamp screw Prototype Iteration 3.dwg,Long clamp screw
+3,Jump arm,P009,Zippy Trigger crosshead Prototype Iteration 3,1,Zippy Trigger crosshead Prototype Iteration 3.step,Zippy Trigger crosshead Prototype Iteration 3.dwg,Trigger crosshead
+3,Jump arm,P010,Zippy Slider rod Prototype Iteration 3,2,Zippy Slider rod Prototype Iteration 3.step,Zippy Slider rod Prototype Iteration 3.dwg,Slider rod
+3,Jump arm,P011,Zippy Impact shoe Prototype Iteration 3,1,Zippy Impact shoe Prototype Iteration 3.step,Zippy Impact shoe Prototype Iteration 3.dwg,Impact shoe
+3,Jump arm,P012,Zippy Tread pad Prototype Iteration 3,1,Zippy Tread pad Prototype Iteration 3.step,Zippy Tread pad Prototype Iteration 3.dwg,Tread pad
+4,Compression springs,P013,Zippy Compression spring Prototype Iteration 3,2,Zippy Compression spring Prototype Iteration 3.step,Zippy Compression spring Prototype Iteration 3.dwg,Compression spring
+5,Lock and release,P014,Zippy Pull solenoid envelope Prototype Iteration 3,1,Zippy Pull solenoid envelope Prototype Iteration 3.step,Zippy Pull solenoid envelope Prototype Iteration 3.dwg,Pull solenoid envelope
+5,Lock and release,P015,Zippy Lock pin Prototype Iteration 3,1,Zippy Lock pin Prototype Iteration 3.step,Zippy Lock pin Prototype Iteration 3.dwg,Lock pin
+5,Lock and release,P016,Zippy Solenoid screw Prototype Iteration 3,2,Zippy Solenoid screw Prototype Iteration 3.step,Zippy Solenoid screw Prototype Iteration 3.dwg,Solenoid screw
+6,Spindle drive,P024,Zippy Gearmotor envelope Prototype Iteration 4,1,Zippy Gearmotor envelope Prototype Iteration 4.step,Zippy Gearmotor envelope Prototype Iteration 4.dwg,Gearmotor envelope
+6,Spindle drive,P025,Zippy Lead screw Prototype Iteration 4,1,Zippy Lead screw Prototype Iteration 4.step,Zippy Lead screw Prototype Iteration 4.dwg,Lead screw
+6,Spindle drive,P026,Zippy Top journal Prototype Iteration 4,1,Zippy Top journal Prototype Iteration 4.step,Zippy Top journal Prototype Iteration 4.dwg,Top journal
+6,Spindle drive,P027,Zippy Anti rotation rail Prototype Iteration 4,1,Zippy Anti rotation rail Prototype Iteration 4.step,Zippy Anti rotation rail Prototype Iteration 4.dwg,Anti rotation rail
+7,Retracting lift fork,P028,Zippy Lifting fork nut Prototype Iteration 4,1,Zippy Lifting fork nut Prototype Iteration 4.step,Zippy Lifting fork nut Prototype Iteration 4.dwg,Lifting fork nut

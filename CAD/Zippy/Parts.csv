@@ -1,0 +1,29 @@
+ID,Component,STEP file,DWG sheet,Zippy Prototype Iteration 1,Zippy Prototype Iteration 2,Zippy Prototype Iteration 3,Zippy Prototype Iteration 4
+P001,Chassis Final V2,Parts/Zippy Prototype Iteration 1.step,Drawings/Zippy Prototype Iteration 1.dwg,1,0,0,0
+P002,Chassis Alt Final,Parts/Zippy Prototype Iteration 2.step,Drawings/Zippy Prototype Iteration 2.dwg,0,1,0,0
+P003,Drilled Alt chassis,Parts/Zippy Drilled Alt chassis Prototype Iteration 3.step,Drawings/Parts/Zippy Drilled Alt chassis Prototype Iteration 3.dwg,0,0,1,1
+P004,Guide cage,Parts/Zippy Guide cage Prototype Iteration 3.step,Drawings/Parts/Zippy Guide cage Prototype Iteration 3.dwg,0,0,1,1
+P005,Low spacer,Parts/Zippy Low spacer Prototype Iteration 3.step,Drawings/Parts/Zippy Low spacer Prototype Iteration 3.dwg,0,0,2,2
+P006,Short clamp screw,Parts/Zippy Short clamp screw Prototype Iteration 3.step,Drawings/Parts/Zippy Short clamp screw Prototype Iteration 3.dwg,0,0,2,2
+P007,High spacer,Parts/Zippy High spacer Prototype Iteration 3.step,Drawings/Parts/Zippy High spacer Prototype Iteration 3.dwg,0,0,2,2
+P008,Long clamp screw,Parts/Zippy Long clamp screw Prototype Iteration 3.step,Drawings/Parts/Zippy Long clamp screw Prototype Iteration 3.dwg,0,0,2,2
+P009,Trigger crosshead,Parts/Zippy Trigger crosshead Prototype Iteration 3.step,Drawings/Parts/Zippy Trigger crosshead Prototype Iteration 3.dwg,0,0,1,1
+P010,Slider rod,Parts/Zippy Slider rod Prototype Iteration 3.step,Drawings/Parts/Zippy Slider rod Prototype Iteration 3.dwg,0,0,2,2
+P011,Impact shoe,Parts/Zippy Impact shoe Prototype Iteration 3.step,Drawings/Parts/Zippy Impact shoe Prototype Iteration 3.dwg,0,0,1,1
+P012,Tread pad,Parts/Zippy Tread pad Prototype Iteration 3.step,Drawings/Parts/Zippy Tread pad Prototype Iteration 3.dwg,0,0,1,1
+P013,Compression spring,Parts/Zippy Compression spring Prototype Iteration 3.step,Drawings/Parts/Zippy Compression spring Prototype Iteration 3.dwg,0,0,2,2
+P014,Pull solenoid envelope,Parts/Zippy Pull solenoid envelope Prototype Iteration 3.step,Drawings/Parts/Zippy Pull solenoid envelope Prototype Iteration 3.dwg,0,0,1,1
+P015,Lock pin,Parts/Zippy Lock pin Prototype Iteration 3.step,Drawings/Parts/Zippy Lock pin Prototype Iteration 3.dwg,0,0,1,1
+P016,Solenoid screw,Parts/Zippy Solenoid screw Prototype Iteration 3.step,Drawings/Parts/Zippy Solenoid screw Prototype Iteration 3.dwg,0,0,2,2
+P017,Compact servo envelope,Parts/Zippy Compact servo envelope Prototype Iteration 3.step,Drawings/Parts/Zippy Compact servo envelope Prototype Iteration 3.dwg,0,0,1,0
+P018,Servo carrier,Parts/Zippy Servo carrier Prototype Iteration 3.step,Drawings/Parts/Zippy Servo carrier Prototype Iteration 3.dwg,0,0,1,0
+P019,Servo ear screw,Parts/Zippy Servo ear screw Prototype Iteration 3.step,Drawings/Parts/Zippy Servo ear screw Prototype Iteration 3.dwg,0,0,2,0
+P020,D drive,Parts/Zippy D drive Prototype Iteration 3.step,Drawings/Parts/Zippy D drive Prototype Iteration 3.dwg,0,0,1,0
+P021,Lift cam,Parts/Zippy Lift cam Prototype Iteration 3.step,Drawings/Parts/Zippy Lift cam Prototype Iteration 3.dwg,0,0,1,0
+P022,Roller pin,Parts/Zippy Roller pin Prototype Iteration 3.step,Drawings/Parts/Zippy Roller pin Prototype Iteration 3.dwg,0,0,1,0
+P023,Cam roller,Parts/Zippy Cam roller Prototype Iteration 3.step,Drawings/Parts/Zippy Cam roller Prototype Iteration 3.dwg,0,0,1,0
+P024,Gearmotor envelope,Parts/Zippy Gearmotor envelope Prototype Iteration 4.step,Drawings/Parts/Zippy Gearmotor envelope Prototype Iteration 4.dwg,0,0,0,1
+P025,Lead screw,Parts/Zippy Lead screw Prototype Iteration 4.step,Drawings/Parts/Zippy Lead screw Prototype Iteration 4.dwg,0,0,0,1
+P026,Top journal,Parts/Zippy Top journal Prototype Iteration 4.step,Drawings/Parts/Zippy Top journal Prototype Iteration 4.dwg,0,0,0,1
+P027,Anti rotation rail,Parts/Zippy Anti rotation rail Prototype Iteration 4.step,Drawings/Parts/Zippy Anti rotation rail Prototype Iteration 4.dwg,0,0,0,1
+P028,Lifting fork nut,Parts/Zippy Lifting fork nut Prototype Iteration 4.step,Drawings/Parts/Zippy Lifting fork nut Prototype Iteration 4.dwg,0,0,0,1
