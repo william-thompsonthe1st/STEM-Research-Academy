@@ -126,7 +126,7 @@ def _scout_frame(scout_id: str):
 
 
 vision = VisionManager({
-    "3tsahur": camera.latest_jpeg,
+    "3tsahur": lambda: camera.latest_jpeg() if camera.available else None,
     "larp-a": lambda: _scout_frame("a"),
     "larp-b": lambda: _scout_frame("b"),
 }, should_pause=_control_is_active)

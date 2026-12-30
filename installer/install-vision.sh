@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Optional pretrained Ultralytics YOLO11n -> NCNN deployment for 3TSAHUR.
+# Optional pretrained Ultralytics YOLO26n -> NCNN deployment for 3TSAHUR.
 # The ML runtime is isolated from the base dashboard environment and is only
 # activated after export, inference, and dashboard health checks pass.
 set -Eeuo pipefail
 
 APP_DIR="${STEM_APP_DIR:-$HOME/STEMResearchAcademy}"
-VISION_ROOT="${STEM_VISION_DIR:-$HOME/.local/share/stem-research-academy/vision}"
+VISION_ROOT="${STEM_VISION_DIR:-$HOME/.local/share/stem-research-academy/vision}/yolo26n"
 VISION_ENV="$VISION_ROOT/.vision-venv"
-MODEL_NAME="yolo11n.pt"
-MODEL_DIR="$VISION_ROOT/yolo11n_ncnn_model"
+MODEL_NAME="yolo26n.pt"
+MODEL_DIR="$VISION_ROOT/yolo26n_ncnn_model"
 IMAGE_SIZE="${VISION_IMAGE_SIZE:-320}"
 CONFIG_FILE="/etc/stem-research-academy/config.env"
 MANIFEST="$VISION_ROOT/deployment-manifest.txt"
@@ -40,16 +40,16 @@ set_config_key() {
 command -v sudo >/dev/null 2>&1 || fail "sudo is required."
 command -v python3 >/dev/null 2>&1 || fail "python3 is not installed."
 sudo test -f "$CONFIG_FILE" || fail "$CONFIG_FILE is missing. Run the base installer first."
-[ "$(getconf LONG_BIT)" = "64" ] || fail "YOLO11n on this project requires a 64-bit Raspberry Pi OS userspace."
+[ "$(getconf LONG_BIT)" = "64" ] || fail "YOLO26n on this project requires a 64-bit Raspberry Pi OS userspace."
 
 available_kb="$(df -Pk "$HOME" | awk 'END {print $4}')"
 [ -n "$available_kb" ] && [ "$available_kb" -ge 3145728 ] || fail "at least 3 GB of free storage is required for installation/export."
 
-printf 'Creating isolated YOLO11n runtime at %s...\n' "$VISION_ENV"
+printf 'Creating isolated YOLO26n runtime at %s...\n' "$VISION_ENV"
 mkdir -p "$VISION_ROOT"
-python3 -m venv --clear --system-site-packages "$VISION_ENV"
+python3 -m venv --system-site-packages "$VISION_ENV"
 PIP_NO_CACHE_DIR=1 "$VISION_ENV/bin/python" -m pip install --upgrade pip setuptools wheel
-PIP_NO_CACHE_DIR=1 "$VISION_ENV/bin/python" -m pip install "ultralytics[export]>=8.3,<9" ncnn
+PIP_NO_CACHE_DIR=1 "$VISION_ENV/bin/python" -m pip install -r "$APP_DIR/installer/requirements-vision.txt"
 
 "$VISION_ENV/bin/python" - <<'PY'
 import platform
@@ -83,15 +83,16 @@ if not exported.is_dir():
 
 # Prove that the exported runtime can execute the exact class filter used by
 # the dashboard before changing systemd configuration.
-ncnn_model = YOLO(str(exported))
+from ultralytics.utils import ASSETS
+ncnn_model = YOLO(str(exported), task="detect")
 result = ncnn_model(
-    "https://ultralytics.com/images/bus.jpg",
+    str(ASSETS / "bus.jpg"),
     classes=[0], conf=0.20, imgsz=image_size, max_det=10, verbose=False,
 )[0]
 classes = [] if result.boxes is None else [int(v) for v in result.boxes.cls.tolist()]
-if 0 not in classes:
-    raise RuntimeError("YOLO11n NCNN loaded but failed the installer person-detection self-test")
-print("YOLO11n NCNN person-detection self-test: OK")
+if set(classes) != {0} or result.names[0] != "person":
+    raise RuntimeError("YOLO26n NCNN failed the installer person-only self-test")
+print("YOLO26n NCNN person-detection self-test: OK")
 print("Exported model:", exported.resolve())
 PY
 )
@@ -105,6 +106,7 @@ PY
     printf 'image_size=%s\n' "$IMAGE_SIZE"
     printf 'model_dir=%s\n' "$MODEL_DIR"
     printf 'created_utc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    "$VISION_ENV/bin/python" -m pip list --format=freeze
     if command -v sha256sum >/dev/null 2>&1; then
         [ -f "$VISION_ROOT/$MODEL_NAME" ] && sha256sum "$VISION_ROOT/$MODEL_NAME"
         find "$MODEL_DIR" -maxdepth 1 -type f -print0 | sort -z | xargs -0 -r sha256sum
@@ -112,12 +114,8 @@ PY
 } > "$MANIFEST"
 
 # Verify our actual VisionManager against the exported artifact.
-PYTHONPATH="$APP_DIR" VISION_MODEL="$MODEL_DIR" "$VISION_ENV/bin/python" - <<'PY'
-from robot_server.vision import VisionManager
-manager = VisionManager({})
-manager._load_model()
-print("3TSAHUR VisionManager model load: OK")
-PY
+PYTHONPATH="$APP_DIR" VISION_MODEL="$MODEL_DIR" VISION_IMAGE_SIZE="$IMAGE_SIZE" \
+    "$VISION_ENV/bin/python" "$APP_DIR/installer/check-vision.py"
 
 backup="$(mktemp)"
 sudo cat "$CONFIG_FILE" > "$backup"
@@ -127,7 +125,7 @@ restore_config() {
     rm -f -- "$backup"
 }
 
-# Conservative Pi 4 defaults: at most one source, two native compute threads,
+# Conservative Pi defaults: at most one source, two native compute threads,
 # 320px inference, and about two scheduled inference cycles per second. The
 # server's control-priority guard pauses optional inference during active drive.
 if ! set_config_key VISION_VENV "$VISION_ENV" || \
@@ -160,7 +158,7 @@ if [ "$healthy" != "1" ]; then
 fi
 rm -f -- "$backup"
 
-printf '\nYOLO11n deployment passed.\n'
+printf '\nYOLO26n deployment passed.\n'
 printf 'Model: %s\n' "$MODEL_DIR"
 printf 'Manifest: %s\n' "$MANIFEST"
 printf 'Reload the dashboard and press C to toggle person detection ON/OFF.\n'

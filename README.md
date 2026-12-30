@@ -20,7 +20,7 @@ The names describe their roles: 3TSAHUR carries the heavier compute, networking,
 - [2.4 GHz / WPA2 network setup](#critical-network-requirement)
 - [Raspberry Pi installation](#raspberry-pi-installation)
 - [LARP firmware and camera setup](#larp-firmware-and-camera-setup)
-- [YOLO11 Nano setup](#yolo11-nano-person-detection)
+- [YOLO26 Nano setup](#yolo26-nano-person-detection)
 - [First-boot validation](#first-boot-validation)
 - [Research poster archive](#research-poster-archive--cuny-stem-research-academy-2026)
 - [Future research](#future-research-and-recommended-improvements)
@@ -36,7 +36,7 @@ flowchart LR
     E --> F["6 · Verify A"]
     F --> G["7 · Flash LARP B + CAM B"]
     G --> H["8 · Raised-wheel drive test"]
-    H --> I["9 · Optional YOLO11n"]
+    H --> I["9 · Optional YOLO26n"]
     I --> J["10 · Low-speed field test"]
 ```
 
@@ -227,7 +227,7 @@ The **IPEX-1 connector is part of the RF antenna path; WPA2 is authentication/en
 
 # Raspberry Pi installation
 
-Production installations use `main`:
+For YOLO26n on Pi 5, follow the [vision branch installation guide](docs/VISION_SETUP.md). The following production commands use `main` and do not install this branch.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/william-thompsonthe1st/STEM-Research-Academy/main/installer/curl-install.sh | bash
@@ -261,9 +261,11 @@ flowchart LR
 
 The ECHO controller and camera are independent Wi-Fi clients. They do not require a GPIO connection to each other. Matching `A/A` or `B/B` identity pairs them in the dashboard.
 
-# YOLO11 Nano person detection
+# YOLO26 Nano person detection
 
-3TSAHUR supports optional local person detection using pretrained **Ultralytics YOLO11 Nano (`yolo11n.pt`)**, exported to **NCNN** at 320 px for the Raspberry Pi 4. Inference requests COCO class `0` (`person`).
+3TSAHUR supports optional local person detection using pretrained **Ultralytics YOLO26 Nano (`yolo26n.pt`)**, exported to **NCNN** at 320 px for the Raspberry Pi 5. Inference requests COCO class `0` (`person`).
+
+The overlay adds frame-local numbers, left/center/right position, upper and lower color estimates, and frame-edge warnings. See [the Pi 5 guide](docs/VISION_SETUP.md) for optional bag context, COCO annotation filtering and hardware checks.
 
 > [!IMPORTANT]
 > YOLO is an operator aid, not proof that an area is occupied or empty and not an identity system. A missed detection does not establish that no person is present.
@@ -272,15 +274,15 @@ The ECHO controller and camera are independent Wi-Fi clients. They do not requir
 
 The current partner implementation in `AloeVeraZ/CityTechClubProjects/stem-research-academy` uses the same important control-preservation approach: a 200 ms drive watchdog, short current-command paths, a 640×480 @ 10 FPS balanced camera profile, a separate optional YOLO worker that pauses during active driving, a persistent vision environment, an NCNN export, bounded native compute threads, and a fallback to the ordinary dashboard runtime if the vision environment is incomplete.
 
-The 3TSAHUR installer now follows that deployment pattern on `main`: the core dashboard remains independently installable, YOLO lives in its own persistent virtual environment, the exported model path is absolute, and systemd uses the vision interpreter only after the installer validates it.
+The 3TSAHUR installer now follows that deployment pattern on this branch. The core dashboard remains independently installable, YOLO lives in its own persistent virtual environment, the exported model path is absolute, and systemd uses the vision interpreter only after the installer validates it.
 
 ### What “new weight” means here
 
-This repository does **not** claim to train a new neural-network checkpoint because no custom labeled training dataset is supplied. Instead, the installer creates a new **deployment artifact** from the official pretrained `yolo11n.pt` weights:
+This repository does **not** claim to train a new neural-network checkpoint because no custom labeled training dataset is supplied. Instead, the installer creates a new **deployment artifact** from the official pretrained `yolo26n.pt` weights:
 
 ```mermaid
 flowchart LR
-    W["Official yolo11n.pt"] --> E["Ultralytics export"]
+    W["Official yolo26n.pt"] --> E["Ultralytics export"]
     E --> N["NCNN deployment model<br/>320 px · batch 1 · CPU"]
     N --> T["Person self-test"]
     T --> M["deployment-manifest.txt<br/>paths + checksums"]
@@ -291,7 +293,7 @@ flowchart LR
 The deployment manifest is written under:
 
 ```text
-~/.local/share/stem-research-academy/vision/deployment-manifest.txt
+~/.local/share/stem-research-academy/vision/yolo26n/deployment-manifest.txt
 ```
 
 This makes the installed artifact easier to reproduce/audit without misrepresenting it as a newly trained model.
@@ -307,14 +309,14 @@ flowchart TD
     ONE --> CPU["2 native compute threads"]
     CPU --> IMG["320 px inference"]
     IMG --> RATE["~0.50 s interval"]
-    RATE --> UI["Person boxes + confidence"]
+    RATE --> UI["Person boxes, colors and position"]
 ```
 
-Baseline settings installed for the Pi 4:
+Baseline settings installed for the Pi 5:
 
 | Setting | Baseline |
 | --- | --- |
-| Source weights | `yolo11n.pt` |
+| Source weights | `yolo26n.pt` |
 | Runtime | NCNN |
 | Input | `320` px |
 | Class | person / COCO `0` |
@@ -326,13 +328,12 @@ Baseline settings installed for the Pi 4:
 
 These choices are designed to protect core control responsiveness, but real hardware validation is still required; software architecture cannot guarantee zero performance impact under every power, thermal, or RF condition.
 
-## Install or repair YOLO11n
+## Install or repair YOLO26n
 
 First make sure the base robot already works. Then, while the Pi has internet access, run as the **normal Pi user**:
 
 ```bash
 cd ~/STEMResearchAcademy
-git pull
 bash installer/install-vision.sh
 ```
 
@@ -342,9 +343,9 @@ The installer performs this sequence:
 flowchart TD
     A["Confirm 64-bit OS + ≥3 GB free"] --> B["Create isolated vision venv"]
     B --> C["Install Ultralytics export + NCNN"]
-    C --> D["Export yolo11n.pt → NCNN 320"]
+    C --> D["Export yolo26n.pt → NCNN 320"]
     D --> E["Run person-detection self-test"]
-    E --> F["Verify 3TSAHUR VisionManager load"]
+    E --> F["Check dashboard JPEG inference"]
     F --> G["Write model/runtime config"]
     G --> H["Restart dashboard"]
     H --> I{"/healthz passes?"}
@@ -352,7 +353,7 @@ flowchart TD
     I -- Yes --> J["YOLO ready"]
 ```
 
-Internet is required for the initial packages, weights, and installer self-test image. Normal field inference can operate locally afterward.
+Internet is required for the initial packages, weights, and export tools. Normal field inference can operate locally afterward.
 
 ## C-key UI toggle
 
@@ -373,7 +374,7 @@ cd ~/STEMResearchAcademy
 sudo systemctl status stem-robot-dashboard --no-pager
 curl --fail http://127.0.0.1:8080/healthz
 journalctl -u stem-robot-dashboard -n 100 --no-pager
-cat ~/.local/share/stem-research-academy/vision/deployment-manifest.txt
+cat ~/.local/share/stem-research-academy/vision/yolo26n/deployment-manifest.txt
 ```
 
 Then:

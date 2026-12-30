@@ -14,15 +14,17 @@ class VisionEnvironmentTests(unittest.TestCase):
             package = site_packages / "ultralytics"
             package.mkdir()
             (package / "__init__.py").write_text(
-                "class YOLO:\n    def __init__(self, model_path): self.model_path = model_path\n",
+                "class YOLO:\n    def __init__(self, model_path, task): self.model_path = model_path\n",
                 encoding="utf-8",
             )
             previous_module = sys.modules.pop("ultralytics", None)
             try:
-                with patch.dict("os.environ", {"VISION_SITE_PACKAGES": str(site_packages)}, clear=False):
+                export = site_packages / "yolo26n_ncnn_model"
+                export.mkdir()
+                with patch.dict("os.environ", {"VISION_SITE_PACKAGES": str(site_packages), "VISION_MODEL": str(export)}):
                     manager = VisionManager({})
                     model = manager._load_model()
-                self.assertEqual(model.model_path, "yolo11n_ncnn_model")
+                self.assertEqual(model.model_path, str(export.resolve()))
             finally:
                 sys.path[:] = [path for path in sys.path if path != str(site_packages)]
                 sys.modules.pop("ultralytics", None)

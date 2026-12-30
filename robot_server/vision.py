@@ -1,4 +1,4 @@
-"""Optional, failure-isolated YOLO11n person detection for the dashboard."""
+"""Optional, failure-isolated YOLO26n person detection for the dashboard."""
 
 from __future__ import annotations
 
@@ -9,8 +9,10 @@ import time
 from pathlib import Path
 from typing import Callable
 
+from .rescue import BAGS, PERSON, describe
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_MODEL_PATH = PROJECT_ROOT / "yolo11n_ncnn_model"
+DEFAULT_MODEL_PATH = PROJECT_ROOT / "yolo26n_ncnn_model"
 
 
 class VisionManager:
@@ -26,6 +28,7 @@ class VisionManager:
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
         self._model = None
+        self.include_bags = os.environ.get("VISION_BAG_CONTEXT", "0") == "1"
         self._model_error: str | None = None
         self.interval = max(0.2, float(os.environ.get("VISION_PERSON_INTERVAL_SECONDS", os.environ.get("VISION_INTERVAL_SECONDS", "0.35"))))
         self.confidence = float(os.environ.get("VISION_PERSON_CONFIDENCE", os.environ.get("VISION_CONFIDENCE", "0.20")))
@@ -81,9 +84,9 @@ class VisionManager:
             self._add_optional_site_packages()
             model_path = Path(self.model_path)
             if not model_path.exists():
-                raise RuntimeError(f"YOLO11n NCNN model not found at {model_path}. Run installer/install-vision.sh.")
+                raise RuntimeError(f"Vision model not found at {model_path}. Run installer/install-vision.sh.")
             from ultralytics import YOLO  # type: ignore
-            self._model = YOLO(str(model_path))
+            self._model = YOLO(str(model_path), task="detect")
             return self._model
         except Exception as error:
             self._model_error = f"YOLO unavailable: {error}"
@@ -111,18 +114,22 @@ class VisionManager:
             if frame is None:
                 raise RuntimeError("Camera frame could not be decoded")
             model = self._load_model()
-            result = model(frame, classes=[0], conf=self.confidence, imgsz=self.image_size, max_det=10, verbose=False)[0]
+            classes = [PERSON, *BAGS] if self.include_bags else [PERSON]
+            result = model(frame, classes=classes, conf=self.confidence, imgsz=self.image_size,
+                           max_det=30 if self.include_bags else 10, verbose=False)[0]
+            if result.names[PERSON] != "person":
+                raise RuntimeError("Expected COCO person at class 0")
             height, width = frame.shape[:2]
-            detections = []
             boxes = getattr(result, "boxes", None)
-            if boxes is not None:
-                for box in boxes:
-                    x1, y1, x2, y2 = (round(float(value), 1) for value in box.xyxy[0].tolist())
-                    detections.append({"label": "person", "confidence": round(float(box.conf[0]), 3), "x1": x1, "y1": y1, "x2": x2, "y2": y2})
+            detections = describe(frame, boxes if boxes is not None else [], self.include_bags)
             with self._lock:
+                if not self._enabled[source]:
+                    return
                 self._states[source].update(available=True, error=None, detections=detections, updated_at_ms=round(time.time() * 1000), frame_width=width, frame_height=height)
         except Exception as error:
             with self._lock:
+                if not self._enabled[source]:
+                    return
                 self._states[source].update(available=False, error=str(error), detections=[], updated_at_ms=round(time.time() * 1000))
 
     def _run(self) -> None:
@@ -134,6 +141,9 @@ class VisionManager:
                 self._wake.clear()
                 continue
             if self._should_pause():
+                with self._lock:
+                    for source in active:
+                        self._states[source].update(available=None, error=None, detections=[], updated_at_ms=None)
                 self._wake.wait(timeout=0.1)
                 self._wake.clear()
                 continue

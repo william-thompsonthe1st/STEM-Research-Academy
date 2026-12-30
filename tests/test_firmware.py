@@ -155,10 +155,14 @@ class LarpFirmwareTests(unittest.TestCase):
     def test_optional_vision_installer_uses_an_isolated_environment(self):
         vision_installer = (INSTALLER.parent / "install-vision.sh").read_text(encoding="utf-8")
         self.assertIn(".vision-venv", vision_installer)
-        self.assertIn('"ultralytics>=8.3,<9" ncnn', vision_installer)
+        requirements = (INSTALLER.parent / "requirements-vision.txt").read_text(encoding="utf-8")
+        self.assertIn("requirements-vision.txt", vision_installer)
+        self.assertIn("ultralytics>=8.4.14,<9", requirements)
+        self.assertIn("ncnn", requirements.splitlines())
+        self.assertIn('MODEL_NAME="yolo26n.pt"', vision_installer)
         self.assertIn('model.export(format="ncnn"', vision_installer)
-        self.assertIn("VISION_SITE_PACKAGES", vision_installer)
-        self.assertIn("Dashboard vision import and model load passed.", vision_installer)
+        self.assertIn("set_config_key VISION_VENV", vision_installer)
+        self.assertIn("check-vision.py", vision_installer)
         self.assertIn("systemctl restart stem-robot-dashboard.service", vision_installer)
 
 

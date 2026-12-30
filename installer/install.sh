@@ -334,7 +334,7 @@ LARP_B_CAMERA_URL=
 KIOSK_URL=http://127.0.0.1:8080
 LARP_A_HOST=larp-a.local
 LARP_B_HOST=larp-b.local
-VISION_MODEL=yolo11n_ncnn_model
+VISION_MODEL=yolo26n_ncnn_model
 VISION_IMAGE_SIZE=320
 VISION_CONFIDENCE=0.45
 VISION_INTERVAL_SECONDS=0.5
@@ -381,7 +381,7 @@ migrate_config_key LARP_A_CAMERA_URL ESP32_ONE_STREAM_URL ""
 migrate_config_key LARP_B_CAMERA_URL ESP32_TWO_STREAM_URL ""
 migrate_config_key LARP_A_HOST SCOUT_A_HOST "larp-a.local"
 migrate_config_key LARP_B_HOST SCOUT_B_HOST "larp-b.local"
-ensure_config_key VISION_MODEL "yolo11n_ncnn_model"
+ensure_config_key VISION_MODEL "yolo26n_ncnn_model"
 ensure_config_key VISION_IMAGE_SIZE "320"
 ensure_config_key VISION_CONFIDENCE "0.45"
 ensure_config_key VISION_INTERVAL_SECONDS "0.5"

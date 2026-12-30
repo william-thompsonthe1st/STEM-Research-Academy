@@ -244,27 +244,40 @@
       return;
     }
     if (!data.available) {
-      label.textContent = data.error ? `Vision unavailable: ${data.error}` : 'Starting vision worker…';
+      label.textContent = data.error ? `Vision unavailable: ${data.error}` : 'Vision starting or paused';
       clearVisionOverlay(source);
       return;
     }
     const detections = data.detections || [];
-    label.textContent = detections.length ? `${detections.length} person${detections.length === 1 ? '' : 's'} detected` : 'No person detected';
+    label.textContent = detections.length ? `${detections.length} detected · upper / lower color estimates` : 'No detections · check video';
     const bounds = canvas.getBoundingClientRect();
     canvas.width = Math.max(1, Math.round(bounds.width));
     canvas.height = Math.max(1, Math.round(bounds.height));
     const context = canvas.getContext('2d');
     context.clearRect(0, 0, canvas.width, canvas.height);
     if (!data.frame_width || !data.frame_height) return;
-    const scaleX = canvas.width / data.frame_width;
-    const scaleY = canvas.height / data.frame_height;
+    // Account for the centered crop applied by the video's object-fit: cover.
+    const scale = Math.max(canvas.width / data.frame_width, canvas.height / data.frame_height);
+    const dx = (canvas.width - data.frame_width * scale) / 2;
+    const dy = (canvas.height - data.frame_height * scale) / 2;
     context.strokeStyle = '#b9ff38'; context.fillStyle = '#b9ff38'; context.lineWidth = 2;
     context.font = '700 12px ui-monospace, monospace';
     detections.forEach(box => {
-      const x = box.x1 * scaleX, y = box.y1 * scaleY;
-      const width = (box.x2 - box.x1) * scaleX, height = (box.y2 - box.y1) * scaleY;
+      const x = box.x1 * scale + dx, y = box.y1 * scale + dy;
+      const width = (box.x2 - box.x1) * scale, height = (box.y2 - box.y1) * scale;
+      if (x + width <= 0 || y + height <= 0 || x >= canvas.width || y >= canvas.height) return;
       context.strokeRect(x, y, width, height);
-      context.fillText(`PERSON ${Math.round(box.confidence * 100)}%`, x + 3, Math.max(13, y - 5));
+      const title = `P${box.number} · ${box.position} · ${Math.round(box.confidence * 100)}%${box.frame_edge ? ' · edge' : ''}`;
+      const lines = [title, `${box.upper_color} / ${box.lower_color}`];
+      if (box.nearby_bags?.length) lines.push(`Near ${box.nearby_bags.join(', ')}`);
+      const labelWidth = Math.min(canvas.width, Math.ceil(Math.max(...lines.map(line => context.measureText(line).width))) + 10);
+      const labelHeight = lines.length * 15 + 4;
+      const left = Math.max(0, Math.min(x, canvas.width - labelWidth));
+      const top = Math.max(0, Math.min(y >= labelHeight + 70 ? y - labelHeight : y + height, canvas.height - labelHeight));
+      context.fillStyle = 'rgba(5,18,20,.9)';
+      context.fillRect(left, top, labelWidth, labelHeight);
+      context.fillStyle = '#b9ff38';
+      lines.forEach((line, i) => context.fillText(line, left + 5, top + 13 + 15 * i, Math.max(1, labelWidth - 10)));
     });
   }
 
@@ -273,7 +286,11 @@
     visionInFlight[source] = true;
     try {
       const response = await fetch(`/api/vision/${source}`, {cache: 'no-store'});
-      renderVision(source, await response.json());
+      const data = await response.json();
+      if (visionEnabled[source]) {
+        visionEnabled[source] = Boolean(data.enabled);
+        renderVision(source, data);
+      }
     } catch (_) {
       renderVision(source, {enabled: true, available: false, error: 'status request failed'});
     } finally {
