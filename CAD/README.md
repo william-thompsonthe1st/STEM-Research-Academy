@@ -1,5 +1,12 @@
 # 3TSAHUR mechanical assemblies
 
+## Carrier and scout models
+
+- [Final 3T Sahur and Drivetrain Iteration 4](3T%20Sahur/README.md) includes the repaired carrier, a separate low configuration based on the poster and the matching drivetrain.
+- [Zippy Prototype Iterations 1–4](Zippy/README.md) includes two chassis designs and two jump mechanisms.
+
+## Earlier iterations
+
 ![Three drivetrain configurations, two prototypes and the C270 gimbal](Assembly%20overview.png)
 
 Open a STEP assembly to inspect the complete model. Each file includes the component solids and their positions. The [visual component index](Component%20index.png) shows each part. The [part index](Parts.csv) connects the P numbers on component drawings to standalone STEP files and shows usage across all six assemblies.

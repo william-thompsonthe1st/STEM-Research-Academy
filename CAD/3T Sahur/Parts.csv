@@ -1,0 +1,39 @@
+﻿ID,Component,STEP,Drawing,Sheet ID,Solids per unit,Drivetrain Iteration 4,Final 3T Sahur,Final 3T Sahur - Poster configuration
+P201,Crossrail 214.49 Iteration 4,./Parts/Crossrail 214.49 Iteration 4.step,./Drawings/Parts/Crossrail 214.49 Iteration 4.dwg,P201,1,2,2,2
+P202,Joint plate Iteration 4,./Parts/Joint plate Iteration 4.step,./Drawings/Parts/Joint plate Iteration 4.dwg,P202,1,4,4,4
+P203,Rail 300 Iteration 4,./Parts/Rail 300 Iteration 4.step,./Drawings/Parts/Rail 300 Iteration 4.dwg,P203,1,8,14,10
+P204,Long rail 425.40 Iteration 4,./Parts/Long rail 425.40 Iteration 4.step,./Drawings/Parts/Long rail 425.40 Iteration 4.dwg,P204,1,2,2,2
+P205,Rear wheel housing L Iteration 4,./Parts/Rear wheel housing L Iteration 4.step,./Drawings/Parts/Rear wheel housing L Iteration 4.dwg,P205,1,1,1,1
+P206,Front wheel housing L Iteration 4,./Parts/Front wheel housing L Iteration 4.step,./Drawings/Parts/Front wheel housing L Iteration 4.dwg,P206,1,1,1,1
+P207,Front wheel housing R Iteration 4,./Parts/Front wheel housing R Iteration 4.step,./Drawings/Parts/Front wheel housing R Iteration 4.dwg,P207,1,1,1,1
+P208,Housing insert Iteration 4,./Parts/Housing insert Iteration 4.step,./Drawings/Parts/Housing insert Iteration 4.dwg,P208,1,1,1,1
+P209,Rear wheel housing R Iteration 4,./Parts/Rear wheel housing R Iteration 4.step,./Drawings/Parts/Front wheel housing L Iteration 4.dwg,P206,1,1,1,1
+P210,Mecanum 96 A Iteration 4,./Parts/Mecanum 96 A Iteration 4.step,./Drawings/Parts/Mecanum 96 A Iteration 4.dwg,P210,101,2,2,2
+P211,5203 gearmotor F Iteration 4,./Parts/5203 gearmotor F Iteration 4.step,./Drawings/Parts/5203 gearmotor F Iteration 4.dwg,P211,66,2,2,2
+P212,1310 hub F Iteration 4,./Parts/1310 hub F Iteration 4.step,./Drawings/Parts/1310 hub F Iteration 4.dwg,P212,3,2,2,2
+P213,Mecanum 96 B Iteration 4,./Parts/Mecanum 96 B Iteration 4.step,./Drawings/Parts/Mecanum 96 B Iteration 4.dwg,P213,101,2,2,2
+P214,5203 gearmotor B Iteration 4,./Parts/5203 gearmotor B Iteration 4.step,./Drawings/Parts/5203 gearmotor F Iteration 4.dwg,P211,66,2,2,2
+P215,1310 hub B Iteration 4,./Parts/1310 hub B Iteration 4.step,./Drawings/Parts/1310 hub F Iteration 4.dwg,P212,3,2,2,2
+P216,Bellypan Iteration 1,./Parts/Bellypan Iteration 1.step,./Drawings/Parts/Bellypan Iteration 1.dwg,P216,1,0,1,1
+P217,Scout deck Iteration 1,./Parts/Scout deck Iteration 1.step,./Drawings/Parts/Scout deck Iteration 1.dwg,P217,1,0,1,1
+P218,Electronics panel Iteration 1,./Parts/Electronics panel Iteration 1.step,./Drawings/Parts/Electronics panel Iteration 1.dwg,P218,1,0,1,0
+P219,Window panel Iteration 1,./Parts/Window panel Iteration 1.step,./Drawings/Parts/Window panel Iteration 1.dwg,P219,1,0,1,0
+P220,Cabin roof Iteration 1,./Parts/Cabin roof Iteration 1.step,./Drawings/Parts/Cabin roof Iteration 1.dwg,P220,1,0,1,0
+P221,Ramp panel Iteration 1,./Parts/Ramp panel Iteration 1.step,./Drawings/Parts/Ramp panel Iteration 1.dwg,P221,1,0,2,0
+P222,Deck hinge leaf Iteration 1,./Parts/Deck hinge leaf Iteration 1.step,./Drawings/Parts/Deck hinge leaf Iteration 1.dwg,P222,1,0,4,0
+P223,Ramp hinge leaf Iteration 1,./Parts/Ramp hinge leaf Iteration 1.step,./Drawings/Parts/Ramp hinge leaf Iteration 1.dwg,P223,1,0,4,0
+P224,Hinge pin 1.95 Iteration 1,./Parts/Hinge pin 1.95 Iteration 1.step,./Drawings/Parts/Hinge pin 1.95 Iteration 1.dwg,P224,1,0,4,0
+P225,New Base Mount - Onshape Iteration 1,../Parts/New Base Mount - Onshape Iteration 1.step,../Drawings/Parts/New Base Mount - Onshape Iteration 1.dwg,P113,1,0,1,0
+P226,Mount - Onshape Iteration 1,../Parts/Mount - Onshape Iteration 1.step,../Drawings/Parts/Mount - Onshape Iteration 1.dwg,P114,1,0,1,0
+P227,Pitch servo bracket - Onshape Iteration 1,../Parts/Pitch servo bracket - Onshape Iteration 1.step,../Drawings/Parts/Pitch servo bracket - Onshape Iteration 1.dwg,P115,1,0,1,0
+P228,Yaw horn - Onshape Iteration 1,../Parts/Yaw horn - Onshape Iteration 1.step,../Drawings/Parts/Yaw horn - Onshape Iteration 1.dwg,P116,1,0,1,0
+P229,Yaw bracket Iteration 1,../Parts/Yaw bracket Iteration 1.step,../Drawings/Parts/Yaw bracket Iteration 1.dwg,P117,1,0,1,0
+P230,C270 carrier - horn mount Iteration 1,../Parts/C270 carrier - horn mount Iteration 1.step,../Drawings/Parts/C270 carrier - horn mount Iteration 1.dwg,P118,1,0,1,0
+P231,Pitch horn Iteration 1,../Parts/Pitch horn Iteration 1.step,../Drawings/Parts/Pitch horn Iteration 1.dwg,P119,1,0,1,0
+P232,Rear service cap Iteration 1,../Parts/Rear service cap Iteration 1.step,../Drawings/Parts/Rear service cap Iteration 1.dwg,P120,1,0,1,0
+P233,Logitech C270 Iteration 1,../Parts/Logitech C270 Iteration 1.step,../Drawings/Parts/Logitech C270 Iteration 1.dwg,P121,1,0,1,0
+P234,Pitch idler Iteration 1,../Parts/Pitch idler Iteration 1.step,../Drawings/Parts/Pitch idler Iteration 1.dwg,P122,1,0,1,0
+P235,Cap screw M3 Iteration 1,../Parts/Cap screw M3 Iteration 1.step,../Drawings/Parts/Cap screw M3 Iteration 1.dwg,P123,1,0,4,0
+P236,Retainer pad Iteration 1,../Parts/Retainer pad Iteration 1.step,../Drawings/Parts/Retainer pad Iteration 1.dwg,P124,1,0,2,0
+P237,Post 55 Iteration 1,./Parts/Post 55 Iteration 1.step,./Drawings/Parts/Post 55 Iteration 1.dwg,P237,1,0,0,4
+P238,Vented transport cover Iteration 1,./Parts/Vented transport cover Iteration 1.step,./Drawings/Parts/Vented transport cover Iteration 1.dwg,P238,1,0,0,1

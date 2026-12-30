@@ -1,0 +1,20 @@
+﻿Balloon,Group,Part ID,Part,Quantity,STEP file,Part drawing,Assembly occurrences
+1,Frame and joints,P201,Crossrail 214.49 Iteration 4,2,./Parts/Crossrail 214.49 Iteration 4.step,./Drawings/Parts/Crossrail 214.49 Iteration 4.dwg,Crossrail 214.49
+1,Frame and joints,P202,Joint plate Iteration 4,4,./Parts/Joint plate Iteration 4.step,./Drawings/Parts/Joint plate Iteration 4.dwg,Joint plate
+1,Frame and joints,P203,Rail 300 Iteration 4,10,./Parts/Rail 300 Iteration 4.step,./Drawings/Parts/Rail 300 Iteration 4.dwg,Rail 300
+1,Frame and joints,P204,Long rail 425.40 Iteration 4,2,./Parts/Long rail 425.40 Iteration 4.step,./Drawings/Parts/Long rail 425.40 Iteration 4.dwg,Long rail 425.40
+2,Wheel housings,P205,Rear wheel housing L Iteration 4,1,./Parts/Rear wheel housing L Iteration 4.step,./Drawings/Parts/Rear wheel housing L Iteration 4.dwg,Rear wheel housing L
+2,Wheel housings,P206,Front wheel housing L Iteration 4,1,./Parts/Front wheel housing L Iteration 4.step,./Drawings/Parts/Front wheel housing L Iteration 4.dwg,Front wheel housing L
+2,Wheel housings,P207,Front wheel housing R Iteration 4,1,./Parts/Front wheel housing R Iteration 4.step,./Drawings/Parts/Front wheel housing R Iteration 4.dwg,Front wheel housing R
+2,Wheel housings,P208,Housing insert Iteration 4,1,./Parts/Housing insert Iteration 4.step,./Drawings/Parts/Housing insert Iteration 4.dwg,Housing insert
+2,Wheel housings,P209,Rear wheel housing R Iteration 4,1,./Parts/Rear wheel housing R Iteration 4.step,./Drawings/Parts/Front wheel housing L Iteration 4.dwg,Rear wheel housing R
+3,Mecanum wheels,P210,Mecanum 96 A Iteration 4,2,./Parts/Mecanum 96 A Iteration 4.step,./Drawings/Parts/Mecanum 96 A Iteration 4.dwg,Mecanum 96 A
+3,Mecanum wheels,P213,Mecanum 96 B Iteration 4,2,./Parts/Mecanum 96 B Iteration 4.step,./Drawings/Parts/Mecanum 96 B Iteration 4.dwg,Mecanum 96 B
+4,Gearmotors,P211,5203 gearmotor F Iteration 4,2,./Parts/5203 gearmotor F Iteration 4.step,./Drawings/Parts/5203 gearmotor F Iteration 4.dwg,5203 gearmotor F
+4,Gearmotors,P214,5203 gearmotor B Iteration 4,2,./Parts/5203 gearmotor B Iteration 4.step,./Drawings/Parts/5203 gearmotor F Iteration 4.dwg,5203 gearmotor B
+5,Clamping hubs,P212,1310 hub F Iteration 4,2,./Parts/1310 hub F Iteration 4.step,./Drawings/Parts/1310 hub F Iteration 4.dwg,1310 hub F
+5,Clamping hubs,P215,1310 hub B Iteration 4,2,./Parts/1310 hub B Iteration 4.step,./Drawings/Parts/1310 hub F Iteration 4.dwg,1310 hub B
+6,Floor and pan,P216,Bellypan Iteration 1,1,./Parts/Bellypan Iteration 1.step,./Drawings/Parts/Bellypan Iteration 1.dwg,Bellypan
+6,Floor and pan,P217,Scout deck Iteration 1,1,./Parts/Scout deck Iteration 1.step,./Drawings/Parts/Scout deck Iteration 1.dwg,Scout deck
+7,Low roof,P237,Post 55 Iteration 1,4,./Parts/Post 55 Iteration 1.step,./Drawings/Parts/Post 55 Iteration 1.dwg,Post 55
+7,Low roof,P238,Vented transport cover Iteration 1,1,./Parts/Vented transport cover Iteration 1.step,./Drawings/Parts/Vented transport cover Iteration 1.dwg,Vented transport cover
