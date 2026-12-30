@@ -1,1 +1,6 @@
 Flask>=3.1,<4
+ultralytics>=8.4.14,<9
+ncnn
+pnnx!=20260704
+numpy
+opencv-python>=4.6

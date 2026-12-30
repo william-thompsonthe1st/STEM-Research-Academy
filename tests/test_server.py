@@ -40,8 +40,7 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         data = response.get_json()
         self.assertIn(data["camera_profile"], {"control", "balanced", "detail"})
-        self.assertIn("vision", data)
-        self.assertIn("3tsahur", data["vision"])
+        self.assertIn("camera_available", data)
 
     def test_drive_command(self):
         response = self.client.post(
@@ -89,23 +88,24 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(response.status_code, 409)
         self.assertEqual(drive.last_command["forward"], 0)
 
-    def test_dashboard_renders_all_three_robots(self):
-        response = self.client.get("/")
-        self.assertIn(b"Robot dashboards", response.data)
-        self.assertIn(b'data-tab="3tsahur"', response.data)
-        self.assertIn(b'data-tab="larp-a"', response.data)
-        self.assertIn(b'data-tab="larp-b"', response.data)
-        self.assertIn(b'data-stream-for="3tsahur"', response.data)
-        self.assertIn(b'data-stream-for="larp-a"', response.data)
-        self.assertIn(b'data-stream-for="larp-b"', response.data)
-        self.assertIn(b"LARP Scout A", response.data)
-        self.assertIn(b"LARP Scout B", response.data)
-        self.assertIn(b"3TSahur", response.data)
+    def test_headless_api(self):
+        for path in ["/", "/api/vision/3tsahur", "/api/events", "/static/dashboard.js"]:
+            self.assertEqual(self.client.get(path).status_code, 404)
 
-    def test_dashboard_proxies_larp_camera_streams_through_the_pi(self):
-        response = self.client.get("/")
-        self.assertIn(b'data-stream-src="/api/scouts/a/camera.mjpg"', response.data)
-        self.assertIn(b'data-stream-src="/api/scouts/b/camera.mjpg"', response.data)
+    @patch("robot_server.app._snapshot_bytes", return_value=b"jpeg")
+    def test_analysis_frames_are_read_only(self, capture):
+        for source in ("3tsahur", "larp-a", "larp-b"):
+            response = self.client.get("/api/frames/" + source)
+            self.assertEqual(response.mimetype, "image/jpeg")
+            self.assertEqual(response.data, b"jpeg")
+            self.assertIn("no-store", response.headers["Cache-Control"])
+            capture.assert_called_with(source)
+            self.assertEqual(self.client.post("/api/frames/" + source).status_code, 405)
+
+    @patch("robot_server.app._control_is_active", side_effect=[False, True])
+    @patch("robot_server.app._snapshot_bytes", return_value=b"jpeg")
+    def test_camera_result_discarded_when_motion_starts(self, capture, active):
+        self.assertEqual(self.client.get("/api/frames/larp-a").status_code, 409)
 
     @patch.dict("robot_server.app.os.environ", {"LARP_A_CAMERA_URL": "http://10.42.0.77/stream"}, clear=False)
     def test_explicit_camera_url_overrides_dynamic_registration(self):
@@ -130,7 +130,7 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(self.client.post("/api/actuators/ramp", json={"state": "sideways"}).status_code, 400)
 
     def test_unknown_vision_source_is_rejected_without_affecting_drive(self):
-        response = self.client.get("/api/vision/unknown")
+        response = self.client.get("/api/frames/unknown")
         self.assertEqual(response.status_code, 404)
         self.assertEqual(drive.last_command["forward"], 0)
 
@@ -151,7 +151,7 @@ class ServerTests(unittest.TestCase):
     def test_optional_camera_work_is_deferred_while_a_larp_is_moving(self, snapshot, configure):
         app_module.last_scout_motion_at["a"] = time.monotonic()
         profile = self.client.post("/api/camera/profile", json={"profile": "control"})
-        captured = self.client.post("/api/snapshots/larp-a")
+        captured = self.client.get("/api/frames/larp-a")
         self.assertEqual(profile.status_code, 409)
         self.assertTrue(profile.get_json()["control_active"])
         self.assertEqual(captured.status_code, 409)
@@ -159,16 +159,9 @@ class ServerTests(unittest.TestCase):
         configure.assert_not_called()
         snapshot.assert_not_called()
 
-    def test_timeline_is_bounded_and_does_not_require_hardware(self):
-        created = self.client.post("/api/events", json={"kind": "test", "source": "test", "message": "timeline ok"})
-        self.assertEqual(created.status_code, 200)
-        listed = self.client.get("/api/events")
-        self.assertEqual(listed.status_code, 200)
-        self.assertTrue(any(event["message"] == "timeline ok" for event in listed.get_json()["events"]))
-
     @patch("robot_server.app._snapshot_bytes", return_value=None)
     def test_unavailable_snapshot_does_not_affect_drive(self, snapshot):
-        response = self.client.post("/api/snapshots/3tsahur")
+        response = self.client.get("/api/frames/3tsahur")
         self.assertEqual(response.status_code, 503)
         self.assertEqual(drive.last_command["forward"], 0)
 

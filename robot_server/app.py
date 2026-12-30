@@ -1,4 +1,4 @@
-"""3TSahur hotspot dashboard for its two LARP reconnaissance scouts."""
+"""3TSahur headless robot and frame API for its two LARP reconnaissance scouts."""
 
 from __future__ import annotations
 
@@ -13,17 +13,12 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from collections import deque
-from pathlib import Path
-from uuid import uuid4
-
-from flask import Flask, Response, jsonify, render_template, request, send_from_directory, url_for
+from flask import Flask, Response, jsonify, request, url_for
 
 from .actuators import ActuatorController
 from .camera import CameraStream
 from .motor import MecanumDrive
 from .scouts import CameraRegistry, ScoutRegistry
-from .vision import VisionManager
 
 
 # Drive heartbeats are intentionally frequent and must not flood journald.
@@ -120,34 +115,15 @@ def _relay_scout_camera(scout_id: str):
             time.sleep(0.5)
 
 
-def _scout_frame(scout_id: str):
-    """Read one bounded scout frame in the optional worker."""
-    return _fetch_scout_jpeg(scout_id, timeout=0.4)
-
-
-vision = VisionManager({
-    "3tsahur": lambda: camera.latest_jpeg() if camera.available else None,
-    "larp-a": lambda: _scout_frame("a"),
-    "larp-b": lambda: _scout_frame("b"),
-}, should_pause=_control_is_active)
-events: deque[dict] = deque(maxlen=120)
-event_lock = threading.Lock()
-snapshot_dir = Path(os.environ.get("SNAPSHOT_DIR", "/tmp/3tsahur-snapshots"))
 CAMERA_PROFILES = {"control": (320, 240, 6), "balanced": (640, 480, 10), "detail": (1280, 720, 12)}
 camera_profile = "balanced"
 actuators = ActuatorController()
 
 
-def record_event(kind: str, source: str, message: str) -> dict:
-    event = {"id": uuid4().hex[:10], "at_ms": round(time.time() * 1000), "kind": kind[:32], "source": source[:16], "message": message[:160]}
-    with event_lock:
-        events.appendleft(event)
-    return event
-
-
 def _snapshot_bytes(source: str) -> bytes | None:
     if source == "3tsahur":
-        return camera.latest_jpeg()
+        camera.start()
+        return camera.latest_jpeg() if camera.available else None
     scout_id = {"larp-a": "a", "larp-b": "b"}.get(source)
     if not scout_id:
         return None
@@ -167,24 +143,15 @@ def _scout_request(scout_id: str, path: str, query: dict | None = None) -> dict:
 
 
 def create_app() -> Flask:
-    app = Flask(__name__)
+    app = Flask(__name__, static_folder=None)
     app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0
 
     @app.after_request
-    def prevent_stale_dashboard(response):
+    def prevent_stale_responses(response):
         if request.endpoint not in {"camera_feed", "scout_camera_feed"}:
             response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
             response.headers["Pragma"] = "no-cache"
         return response
-
-    @app.get("/")
-    def index():
-        return render_template(
-            "index.html",
-            larp_a_stream=url_for("scout_camera_feed", scout_id="a"),
-            larp_b_stream=url_for("scout_camera_feed", scout_id="b"),
-            server_time_ms=round(time.time() * 1000),
-        )
 
     @app.get("/camera.mjpg")
     def camera_feed():
@@ -217,7 +184,6 @@ def create_app() -> Flask:
             command=drive.last_command,
             actuators=actuators.snapshot(),
             camera_heartbeats={camera_id: camera_registry.snapshot(camera_id) for camera_id in ("a", "b")},
-            vision={source: vision.snapshot(source) for source in ("3tsahur", "larp-a", "larp-b")},
             server_time_ms=round(time.time() * 1000),
         )
 
@@ -242,7 +208,6 @@ def create_app() -> Flask:
         payload = request.get_json(silent=True) or {}
         try:
             result = actuators.set_gimbal(payload.get("pan"), payload.get("tilt"))
-            record_event("gimbal", "3tsahur", f"Gimbal target pan {result['gimbal']['pan']}°, tilt {result['gimbal']['tilt']}°")
             return jsonify(ok=True, **result)
         except ValueError as error:
             return jsonify(error=str(error)), 400
@@ -252,51 +217,26 @@ def create_app() -> Flask:
         payload = request.get_json(silent=True) or {}
         try:
             result = actuators.set_ramp(payload.get("state"))
-            record_event("ramp", "3tsahur", f"Ramp target {result['ramp']['state']}")
             return jsonify(ok=True, **result)
         except ValueError as error:
             return jsonify(error=str(error)), 400
-    @app.route("/api/vision/<source>", methods=["GET", "POST"])
-    def vision_status(source: str):
-        try:
-            if request.method == "POST":
-                enabled = bool((request.get_json(silent=True) or {}).get("enabled", False))
-                return jsonify(vision.set_enabled(source, enabled))
-            return jsonify(vision.snapshot(source))
-        except KeyError:
-            return jsonify(error="Unknown vision source"), 404
 
-    @app.get("/api/events")
-    def event_list():
-        with event_lock:
-            return jsonify(events=list(events))
-
-    @app.post("/api/events")
-    def add_event():
-        payload = request.get_json(silent=True) or {}
-        return jsonify(record_event(str(payload.get("kind", "note")), str(payload.get("source", "dashboard")), str(payload.get("message", "Operator event"))))
-
-    @app.post("/api/snapshots/<source>")
-    def snapshot(source: str):
+    @app.get("/api/frames/<source>")
+    def analysis_frame(source: str):
+        """Serve current camera data to the separate analysis process, without disk writes."""
         if source not in ("3tsahur", "larp-a", "larp-b"):
-            return jsonify(error="Unknown snapshot source"), 404
+            return jsonify(error="Unknown source"), 404
         if _control_is_active():
-            return jsonify(error="Stop all robots before taking a snapshot", control_active=True), 409
+            return jsonify(error="Motion active", control_active=True), 409
         try:
-            image = _snapshot_bytes(source)
-            if not image:
-                raise RuntimeError("No JPEG frame received")
-            snapshot_dir.mkdir(parents=True, exist_ok=True)
-            name = f"{round(time.time() * 1000)}-{source}.jpg"
-            (snapshot_dir / name).write_bytes(image)
-            event = record_event("snapshot", source, f"Saved {source} camera snapshot")
-            return jsonify(ok=True, url=f"/snapshots/{name}", event=event)
-        except Exception as error:
-            return jsonify(error=f"Snapshot unavailable: {error}"), 503
-
-    @app.get("/snapshots/<path:name>")
-    def serve_snapshot(name: str):
-        return send_from_directory(snapshot_dir, name)
+            jpeg = _snapshot_bytes(source)
+        except (OSError, ValueError):
+            jpeg = None
+        if _control_is_active():
+            return jsonify(error="Motion active", control_active=True), 409
+        if not jpeg:
+            return jsonify(error="No current frame"), 503
+        return Response(jpeg, mimetype="image/jpeg")
 
     @app.post("/api/drive")
     def command_drive():
@@ -501,7 +441,6 @@ def cleanup() -> None:
     shutdown_event.set()
     drive.close()
     camera.close()
-    vision.close()
     scout_registry.close()
 
 

@@ -1,6 +1,0 @@
-# Optional CPU inference and NCNN conversion. Base GPIO packages come from Pi OS.
-Flask>=3.1,<4
-ultralytics>=8.4.14,<9
-ncnn
-numpy
-opencv-python>=4.6
