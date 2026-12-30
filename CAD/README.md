@@ -7,9 +7,9 @@
 
 ## Earlier iterations
 
-![Three drivetrain configurations, two prototypes and the C270 gimbal](Assembly%20overview.png)
+![Three drivetrain configurations, three prototypes and the C270 gimbal](Assembly%20overview.png)
 
-Open a STEP assembly to inspect the complete model. Each file includes the component solids and their positions. The [visual component index](Component%20index.png) shows each part. The [part index](Parts.csv) connects the P numbers on component drawings to standalone STEP files and shows usage across all six assemblies.
+Open a STEP assembly to inspect the complete model. Each file includes the component solids and their positions. The [visual component index](Component%20index.png) shows each part. The [part index](Parts.csv) connects the P numbers on component drawings to standalone STEP files and shows usage across sheets A01 through A06.
 
 | Sheet | Assembly | Drawing | Parts list | Image | Components |
 |---|---|---|---|---|---:|
@@ -19,8 +19,11 @@ Open a STEP assembly to inspect the complete model. Each file includes the compo
 | A04 | [Prototype Iteration 1](Assemblies/Prototype%20Iteration%201.step) | [DWG](Drawings/Prototype%20Iteration%201.dwg) | [CSV](BOM/Prototype%20Iteration%201.csv) | [PNG](Previews/Prototype%20Iteration%201.png) | 174 |
 | A05 | [Prototype Iteration 2](Assemblies/Prototype%20Iteration%202.step) | [DWG](Drawings/Prototype%20Iteration%202.dwg) | [CSV](BOM/Prototype%20Iteration%202.csv) | [PNG](Previews/Prototype%20Iteration%202.png) | 226 |
 | A06 | [Gimbal Iteration 1](Assemblies/Gimbal%20Iteration%201.step) | [DWG](Drawings/Gimbal%20Iteration%201.dwg) | [CSV](BOM/Gimbal%20Iteration%201.csv) | [PNG](Previews/Gimbal%20Iteration%201.png) | 16 |
+| A07 | [Prototype Iteration 3](Assemblies/Prototype%20Iteration%203.step) | [DWG](Drawings/Prototype%20Iteration%203.dwg) | [CSV](BOM/Prototype%20Iteration%203.csv) | [PNG](Previews/Prototype%20Iteration%203.png) | 148 |
 
 ## Configuration notes
+
+- **Prototype Iteration 3 (A07)** preserves the earlier 3T Sahur carrier with two servo winches, cable runs and telescoping arms. Its STEP contains the components listed in its own BOM. The final carrier on main uses a pair of rigid links on each side.
 
 - **Drivetrain Iteration 1** carries four 72-tooth, 5 mm pitch Wilson belt loops on 16T and 24T pulleys. The revised mounts put their axes 129.844 mm apart. Both prototypes use this drivetrain.
 - **Drivetrain Iteration 2** uses Wilson DT with the inside walls cut down to the 80 mm height of the outside rails. It includes the four installed wheels. The off-frame wheel was omitted.

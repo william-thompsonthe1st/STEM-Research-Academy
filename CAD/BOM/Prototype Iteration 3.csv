@@ -1,0 +1,66 @@
+﻿Balloon,Group,Part ID,Part,Quantity,Assembly occurrences
+1,Frame and joints,P201,Crossrail 214.49 Iteration 4,2,Crossrail 214.49
+1,Frame and joints,P202,Joint plate Iteration 4,4,Joint plate
+1,Frame and joints,P203,Rail 300 Iteration 4,10,Rail 300
+1,Frame and joints,P204,Long rail 425.40 Iteration 4,2,Long rail 425.40
+2,Wheel housings,P205,Rear wheel housing L Iteration 4,1,Rear wheel housing L
+2,Wheel housings,P206,Front wheel housing L Iteration 4,1,Front wheel housing L
+2,Wheel housings,P207,Front wheel housing R Iteration 4,1,Front wheel housing R
+2,Wheel housings,P208,Housing insert Iteration 4,1,Housing insert
+2,Wheel housings,P209,Rear wheel housing R Iteration 4,1,Rear wheel housing R
+3,Mecanum wheels,P210,Mecanum 96 A Iteration 4,2,Mecanum 96 A
+3,Mecanum wheels,P213,Mecanum 96 B Iteration 4,2,Mecanum 96 B
+4,Gearmotors,P211,5203 gearmotor F Iteration 4,2,5203 gearmotor F
+4,Gearmotors,P214,5203 gearmotor B Iteration 4,2,5203 gearmotor B
+5,Clamping hubs,P212,1310 hub F Iteration 4,2,1310 hub F
+5,Clamping hubs,P215,1310 hub B Iteration 4,2,1310 hub B
+6,Floor and pan,P216,Bellypan Iteration 1,1,Bellypan
+6,Floor and pan,P500,Carrier deck,1,Carrier deck
+7,Enclosure and posts,P203,Rail 300 Iteration 4,4,Rail 300
+7,Enclosure and posts,P504,End stop A,2,End stop A
+7,Enclosure and posts,P505,End stop B,2,End stop B
+7,Enclosure and posts,P506,Camera roof,1,Camera roof
+7,Enclosure and posts,P600,Upper mount sidewall,2,Upper mount sidewall
+8,Ramp doors,P222,Deck hinge leaf Iteration 1,4,Deck hinge leaf
+8,Ramp doors,P223,Ramp hinge leaf Iteration 1,4,Ramp hinge leaf
+8,Ramp doors,P224,Hinge pin 1.95 Iteration 1,4,Hinge pin 1.95
+8,Ramp doors,P507,Full height ramp,1,Full height ramp
+8,Ramp doors,P627,Front ramp - bracket bores,1,Front ramp - bracket bores
+9,C270 gimbal,P225,New Base Mount - Onshape Iteration 1,1,New Base Mount - Onshape Iteration 1
+9,C270 gimbal,P226,Mount - Onshape Iteration 1,1,Mount - Onshape Iteration 1
+9,C270 gimbal,P227,Pitch servo bracket - Onshape Iteration 1,1,Pitch servo bracket - Onshape Iteration 1
+9,C270 gimbal,P228,Yaw horn - Onshape Iteration 1,1,Yaw horn - Onshape Iteration 1
+9,C270 gimbal,P229,Yaw bracket Iteration 1,1,Yaw bracket Iteration 1
+9,C270 gimbal,P230,C270 carrier - horn mount Iteration 1,1,C270 carrier - horn mount Iteration 1
+9,C270 gimbal,P231,Pitch horn Iteration 1,1,Pitch horn Iteration 1
+9,C270 gimbal,P232,Rear service cap Iteration 1,1,Rear service cap Iteration 1
+9,C270 gimbal,P233,Logitech C270 Iteration 1,1,Logitech C270 Iteration 1
+9,C270 gimbal,P234,Pitch idler Iteration 1,1,Pitch idler Iteration 1
+9,C270 gimbal,P235,Cap screw M3 Iteration 1,4,Cap screw M3 Iteration 1
+9,C270 gimbal,P236,Retainer pad Iteration 1,2,Retainer pad Iteration 1
+10,5-turn servo drives,P601,Sidewall servo doubler,2,Sidewall servo doubler
+10,5-turn servo drives,P602,M4 servo clamp set,8,M4 servo clamp set
+10,5-turn servo drives,P603,2000-0025-0502 Top case,2,2000-0025-0502 Top case
+10,5-turn servo drives,P604,2000-0025-0502 Mid case,2,2000-0025-0502 Mid case
+10,5-turn servo drives,P605,2000-0025-0502 Bottom case,2,2000-0025-0502 Bottom case
+10,5-turn servo drives,P606,2000-0025-0502 Cable grommet,2,2000-0025-0502 Cable grommet
+10,5-turn servo drives,P607,2000-0025-0502 Case tie A,2,2000-0025-0502 Case tie A
+10,5-turn servo drives,P608,2000-0025-0502 Case tie B,2,2000-0025-0502 Case tie B
+10,5-turn servo drives,P609,2000-0025-0502 Case tie C,2,2000-0025-0502 Case tie C
+10,5-turn servo drives,P610,2000-0025-0502 Case tie D,2,2000-0025-0502 Case tie D
+10,5-turn servo drives,P611,2000-0025-0502 25T output,2,2000-0025-0502 25T output
+10,5-turn servo drives,P612,2000-0025-0502 Side label,2,2000-0025-0502 Side label
+10,5-turn servo drives,P613,2000-0025-0502 Top label,2,2000-0025-0502 Top label
+10,5-turn servo drives,P614,Winch drum 22 pitch - H25T,2,Winch drum 22 pitch - H25T
+10,5-turn servo drives,P615,Drum centre M3,2,Drum centre M3
+10,5-turn servo drives,P616,Journal retaining ring,2,Journal retaining ring
+11,Telescoping arms,P617,Swivel guide and outer tube,2,Swivel guide and outer tube
+11,Telescoping arms,P618,Sliding sleeve 1,2,Sliding sleeve 1
+11,Telescoping arms,P619,Sliding sleeve 2,2,Sliding sleeve 2
+11,Telescoping arms,P620,Inner slide and cable eye,2,Inner slide and cable eye
+11,Telescoping arms,P621,Winch line - working span,2,Winch line - working span
+11,Telescoping arms,P622,Midpoint pin 3 mm,2,Midpoint pin 3 mm
+11,Telescoping arms,P623,Eye spacer,2,Eye spacer
+12,Door brackets,P624,Ramp L bracket 2.2 mm,2,Ramp L bracket 2.2 mm
+12,Door brackets,P625,Flush door screw M3,8,Flush door screw M3
+12,Door brackets,P626,Hex nut M3,8,Hex nut M3
