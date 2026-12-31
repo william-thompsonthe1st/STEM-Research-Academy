@@ -4,7 +4,7 @@
 
 `main` is the reference for the 3TSAHUR Raspberry Pi dashboard, two LARP scouts and their cameras. Start with the [README](README.md) and [setup guide](docs/SETUP.md). Use the [vision guide](docs/VISION_SETUP.md) for optional local vision and the [wiring guide](docs/WIRING.md) for hardware setup.
 
-The [v0.1.0 release draft](https://github.com/william-thompsonthe1st/STEM-Research-Academy/releases/edit/untagged-52de573ec74eb1165d2f) describes the initial source snapshot. Publication is pending. See [the changelog](CHANGELOG.md) for the release scope.
+The published [v0.1.0](https://github.com/william-thompsonthe1st/STEM-Research-Academy/releases/tag/v0.1.0) release is the first tagged source snapshot. GitHub provides ZIP and tar.gz archives. See [the changelog](CHANGELOG.md) for the release scope.
 
 ## Other branches
 

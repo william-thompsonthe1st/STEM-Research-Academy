@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-The first source release, `v0.1.0`, is drafted from `main` for controlled research and education. Publication is pending.
+## [v0.1.0](https://github.com/william-thompsonthe1st/STEM-Research-Academy/releases/tag/v0.1.0) (2026-12-31)
+
+The first source release for controlled research and education covers the 3TSAHUR hub and two LARP scouts.
 
 - Integrated the Raspberry Pi dashboard, LARP A/B scout firmware and ESP32-CAM setup into a three-robot research baseline.
 - Documented optional local YOLO11n vision, partner-baseline differences, setup checks and the research poster.
