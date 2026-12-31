@@ -5,30 +5,38 @@ from collections import Counter
 
 VEHICLES = {"bicycle", "car", "motorcycle", "bus", "train", "truck"}
 SHARP_OBJECTS = {"knife", "scissors"}
-LABELS = VEHICLES | SHARP_OBJECTS | {"person"}
+FLAGGED_OBJECTS = SHARP_OBJECTS | {"firearm"}
+COCO_LABELS = VEHICLES | {"person", "scissors"}
+LABELS = COCO_LABELS | FLAGGED_OBJECTS
 REPORTS = ("smoke", "fire", "blocked-exit", "exposed-wiring", "spill", "falling-debris")
 
 
 def observations(detections, zone=None):
-    """Each detection is a class name and normalized box. Coordinates are image-relative."""
+    """Each detection is a class name, normalized box and object confidence."""
     counts = Counter()
     in_zone = Counter()
-    for label, (x1, y1, x2, y2) in detections:
-        if label not in LABELS or not (0 <= x1 < x2 <= 1 and 0 <= y1 < y2 <= 1):
+    flags = []
+    for label, (x1, y1, x2, y2), score in detections:
+        if label not in LABELS or not (0 <= score <= 1 and 0 <= x1 < x2 <= 1 and 0 <= y1 < y2 <= 1):
             continue
         counts[label] += 1
-        if zone and label not in SHARP_OBJECTS:
+        if label in FLAGGED_OBJECTS:
+            flags.append({"label": label, "confidence": round(score, 4),
+                          "xyxyn": [round(v, 5) for v in (x1, y1, x2, y2)]})
+        elif zone:
             left, top, right, bottom = zone
             if left <= (x1 + x2) / 2 <= right and top <= y2 <= bottom:
                 in_zone[label] += 1
     cues = set()
+    if counts["firearm"]:
+        cues.add("possible_firearm")
     if SHARP_OBJECTS.intersection(counts):
         cues.add("possible_sharp_object")
     if counts["person"] and VEHICLES.intersection(counts):
         cues.add("people_and_vehicles_in_frame")
     if in_zone:
         cues.add("watch_zone_occupied")
-    return dict(counts), dict(in_zone), cues
+    return dict(counts), dict(in_zone), cues, flags
 
 
 class Scene:
@@ -49,7 +57,7 @@ class Scene:
         if state != "available":
             self.previous.clear()
             return {"state": state, "operator_reports": self.reports, "observations": None}
-        counts, in_zone, cues = observations(detections, self.zone)
+        counts, in_zone, cues, flags = observations(detections, self.zone)
         repeated = sorted(cues & self.previous)
         self.previous = cues
         return {
@@ -57,6 +65,7 @@ class Scene:
             "operator_reports": self.reports,
             "observations": {
                 "counts": counts,
+                "object_flags": flags,
                 "watch_zone_counts": in_zone if self.zone else None,
                 "cues": sorted(cues),
                 "repeated_cues": repeated,

@@ -4,3 +4,5 @@ __pycache__/
 artifacts/
 yolo26n.pt
 yolo26n_ncnn_model/
+weapon-detector-small-int8.onnx
+weapon-detector-small-int8.onnx.part

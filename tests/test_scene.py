@@ -6,14 +6,14 @@ from scene import Scene
 from threat_analysis import read_frame
 
 
-PERSON = ("person", (0.1, 0.2, 0.5, 0.9))
-BUS = ("bus", (0.5, 0.2, 0.9, 0.9))
-KNIFE = ("knife", (0.2, 0.3, 0.3, 0.35))
+PERSON = ("person", (0.1, 0.2, 0.5, 0.9), .9)
+BUS = ("bus", (0.5, 0.2, 0.9, 0.9), .75)
+KNIFE = ("knife", (0.2, 0.3, 0.3, 0.35), .81)
 
 
 class SceneTests(unittest.TestCase):
     def test_no_person_scoring(self):
-        result = Scene().update([PERSON, PERSON, ("handbag", PERSON[1])])
+        result = Scene().update([PERSON, PERSON, ("handbag", PERSON[1], .95)])
         self.assertEqual(result["observations"]["counts"], {"person": 2})
         self.assertEqual(result["observations"]["cues"], [])
         self.assertFalse(result["review_requested"])
@@ -44,7 +44,7 @@ class SceneTests(unittest.TestCase):
 
     def test_watch_zone_uses_box_bottom_center(self):
         scene = Scene(zone=(0, .7, .5, 1))
-        data = scene.update([PERSON, BUS, ("person", (-2, -3, 1, 1))])["observations"]
+        data = scene.update([PERSON, BUS, ("person", (-2, -3, 1, 1), .9)])["observations"]
         self.assertEqual(data["watch_zone_counts"], {"person": 1})
         self.assertIn("watch_zone_occupied", data["cues"])
         for zone in [(0, 0, 0, 1), (0, 1, 1, 0), (0, 0, 2, 1), (0, 0, float("nan"), 1)]:
