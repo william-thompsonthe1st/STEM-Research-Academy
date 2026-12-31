@@ -4,4 +4,4 @@
 
 Use the STEP, DWG, BOM and preview from the same revision when reviewing an assembly. Several assemblies share part drawings. Before changing a part, check the part index for other assemblies that reference it. Treat the poster-sized carrier as a reconstruction and verify physical fit before fabrication.
 
-The software release draft is tracked on [`main`](https://github.com/william-thompsonthe1st/STEM-Research-Academy/blob/main/handoff.md). See [this branch's changelog](CHANGELOG.md) for the CAD record.
+The published [v0.1.0](https://github.com/william-thompsonthe1st/STEM-Research-Academy/releases/tag/v0.1.0) source release was tagged from [`main`](https://github.com/william-thompsonthe1st/STEM-Research-Academy/blob/main/handoff.md). See [this branch's changelog](CHANGELOG.md) for the CAD record.
