@@ -27,9 +27,9 @@ Open a STEP assembly to inspect the complete model. Each file includes the compo
 
 - **Drivetrain Iteration 1** carries four 72-tooth, 5 mm pitch Wilson belt loops on 16T and 24T pulleys. The revised mounts put their axes 129.844 mm apart. Both prototypes use this drivetrain.
 - **Drivetrain Iteration 2** uses Wilson DT with the inside walls cut down to the 80 mm height of the outside rails. It includes the four installed wheels. The off-frame wheel was omitted.
-- **Drivetrain Iteration 3** retains the Kaitlin frame and wheel groups. Check roller handedness before ordering. Iterations 2 and 3 retain their source pulley layouts without belts.
+- **Drivetrain Iteration 3** uses Kaitlin’s frame. The four wheel groups sit inside the outer rails, with each lavender 24T pulley aligned to its 16T motor pulley. See the [underside view](Previews/Drivetrain%20Iteration%203%20-%20underside.png). Check roller handedness before ordering. Iterations 2 and 3 omit belts.
 - **Prototype Iteration 1** shows the ramp lowered with a geared motor and cross shaft.
-- **Prototype Iteration 2** shows the ramp raised with twin internal goBILDA 2000-0025-0002 servos, 25-tooth spline sockets and 20T to 32T gearing. The drawing includes a separate servo detail.
+- **Prototype Iteration 2** shows the ramp raised with twin internal goBILDA 2000-0025-0002 servos, 25-tooth spline sockets and 20T to 32T gearing. Item 5 identifies the internal servos on the drawing.
 - **Gimbal Iteration 1** includes the C270 camera inside the split carrier, the original base, and separate pitch and yaw stages.
 
 ## Reading the drawings
